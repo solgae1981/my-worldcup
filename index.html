@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마이월드컵</title>
+  <style>
+    :root {
+      --bg-base: #0b1120;
+      --bg-surface: #131c31;
+      --bg-card: #1a2642;
+      --bg-card-hover: #223359;
+      --border-subtle: #2d4068;
+      --border-strong: #4e73b8;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-gold: #fbbf24;
+      --accent-gold-dark: #d97706;
+      --accent-blue: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --focus-ring: #fde047;
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 82% 18%, rgba(251, 191, 36, 0.12), transparent 36%),
+        linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      color: var(--text-primary);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #0b1120;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 14px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Upload / Setup Screen */
+    .setup-title {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .setup-desc {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 16px;
+      background: rgba(26, 38, 66, 0.55);
+      padding: 36px 24px;
+      text-align: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dropzone.drag-over {
+      border-color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .dropzone-hint {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .allowed-counts {
+      margin: 14px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #0b1120;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 26px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+    }
+
+    .alert-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .alert-error {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid var(--accent-rose);
+      color: #fecdd3;
+    }
+
+    .alert-ready {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid var(--accent-emerald);
+      color: #d1fae5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ready-info p {
+      margin: 0;
+    }
+
+    .ready-meta {
+      margin-top: 4px !important;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Match Screen */
+    .match-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .round-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .match-heading {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .match-heading:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    .progress-wrap {
+      margin: 16px auto 0;
+      max-width: 460px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+      transition: width 0.25s ease;
+    }
+
+    .progress-label {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .vs-pill {
+      align-self: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 2px solid var(--accent-gold);
+      color: var(--accent-gold);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .candidate-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 220px;
+      padding: 28px 22px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-subtle);
+      border-radius: 18px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .candidate-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-gold);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .candidate-btn:active {
+      transform: translateY(0);
+    }
+
+    .candidate-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-blue);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .candidate-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+    }
+
+    .match-enter {
+      animation: matchPop 0.28s ease-out;
+    }
+
+    @keyframes matchPop {
+      from {
+        opacity: 0.45;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .match-footer {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Winner Screen */
+    .result-panel {
+      text-align: center;
+      padding: 44px 32px;
+    }
+
+    .trophy-badge {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #0b1120;
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      box-shadow: 0 14px 34px rgba(251, 191, 36, 0.35);
+    }
+
+    .result-kicker {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.04em;
+    }
+
+    .result-message {
+      margin: 0 auto 30px;
+      max-width: 680px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .result-message:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 8px;
+      border-radius: 10px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .panel {
+        padding: 22px 18px;
+      }
+
+      .arena {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .vs-pill {
+        justify-self: center;
+        width: 46px;
+        height: 46px;
+        font-size: 0.92rem;
+      }
+
+      .candidate-btn {
+        min-height: 132px;
+        padding: 22px 18px;
+      }
+
+      .candidate-name {
+        font-size: 1.35rem;
+      }
+
+      .result-message {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .match-enter,
+      .candidate-btn,
+      .btn-primary,
+      .progress-fill {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">W</div>
+        <div>
+          <h1 class="brand-title">마이월드컵</h1>
+          <p class="brand-sub">텍스트 파일 명단으로 즐기는 나만의 토너먼트</p>
+        </div>
+      </div>
+
+      <div class="audio-controls" role="group" aria-label="효과음 설정">
+        <button id="muteBtn" type="button" class="btn-ghost" aria-pressed="false">
+          효과음 켜짐
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. 파일 첨부 화면 -->
+      <section id="setupScreen" class="panel" aria-labelledby="setupHeading">
+        <h2 id="setupHeading" class="setup-title" tabindex="-1">명단 파일 첨부</h2>
+        <p class="setup-desc">
+          항목이 한 줄에 하나씩 적힌 텍스트 파일(.txt)을 불러오세요.
+          빈 줄과 앞뒤 공백은 자동으로 정리됩니다.
+        </p>
+
+        <div id="dropzone" class="dropzone">
+          <p class="dropzone-hint">텍스트 파일을 이 영역에 끌어다 놓거나 아래 버튼으로 선택하세요.</p>
+          <input id="fileInput" type="file" accept=".txt,text/plain" class="sr-only">
+          <button id="pickFileBtn" type="button" class="btn-primary">
+            텍스트 파일 선택
+          </button>
+          <p class="allowed-counts">
+            지원 명단 개수: 2개, 4개, 8개, 16개, 32개, 64개, 128개 (중복 항목 불가)
+          </p>
+        </div>
+
+        <div id="errorBox" class="alert-box alert-error hidden" role="alert" aria-live="assertive" tabindex="-1"></div>
+
+        <div id="readyBox" class="alert-box alert-ready hidden" aria-live="polite">
+          <div class="ready-info">
+            <p id="readySummary"></p>
+            <p id="readyMeta" class="ready-meta"></p>
+          </div>
+          <button id="startGameBtn" type="button" class="btn-primary">
+            월드컵 시작
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 토너먼트 진행 화면 -->
+      <section id="matchScreen" class="panel hidden" aria-labelledby="matchHeading">
+        <div class="match-header">
+          <div id="roundBadge" class="round-badge" aria-hidden="true">16강전</div>
+          <h2 id="matchHeading" class="match-heading" tabindex="-1"></h2>
+          <div class="progress-wrap">
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="progressLabel" class="progress-label" aria-hidden="true"></p>
+          </div>
+        </div>
+
+        <div id="arena" class="arena">
+          <button id="choiceBtnA" type="button" class="candidate-btn">
+            <span class="candidate-key" aria-hidden="true">1번</span>
+            <span id="choiceTextA" class="candidate-name"></span>
+          </button>
+
+          <div class="vs-pill" aria-hidden="true">VS</div>
+
+          <button id="choiceBtnB" type="button" class="candidate-btn">
+            <span class="candidate-key" aria-hidden="true">2번</span>
+            <span id="choiceTextB" class="candidate-name"></span>
+          </button>
+        </div>
+
+        <div class="match-footer">
+          <span>조작 안내: 버튼 클릭, Tab과 Enter, 또는 숫자 키 1·2로 선택할 수 있습니다.</span>
+          <button id="abortBtn" type="button" class="btn-ghost">다른 파일 불러오기</button>
+        </div>
+      </section>
+
+      <!-- 3. 우승 결과 화면 -->
+      <section id="resultScreen" class="panel result-panel hidden" aria-labelledby="resultMessage">
+        <div class="trophy-badge" aria-hidden="true">&#127942;</div>
+        <p id="resultKicker" class="result-kicker">최종 결과</p>
+        <h2 id="resultMessage" class="result-message" tabindex="-1"></h2>
+
+        <div class="result-actions">
+          <button id="replayBtn" type="button" class="btn-primary">
+            같은 명단으로 다시 하기
+          </button>
+          <button id="newFileBtn" type="button" class="btn-secondary">
+            새 파일 불러오기
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 스크린리더 보조 안내 영역 -->
+    <div id="liveAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const ALLOWED_COUNTS = new Set([2, 4, 8, 16, 32, 64, 128]);
+      const FIRST_RUN_STORAGE_KEY = "myWorldCup_v1_firstFinishDone";
+
+      // 제작자 테스트용 숨겨진 초기화 파라미터 (?reset=1)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("reset") === "1") {
+          window.localStorage.removeItem(FIRST_RUN_STORAGE_KEY);
+          params.delete("reset");
+          const cleanQuery = params.toString();
+          const cleanUrl = window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash;
+          window.history.replaceState({}, "", cleanUrl);
+        }
+      } catch (_) {
+        // 스토리지 또는 히스토리 접근이 제한된 환경에서는 무시
+      }
+
+      // DOM 요소
+      const setupScreen = document.getElementById("setupScreen");
+      const setupHeading = document.getElementById("setupHeading");
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const pickFileBtn = document.getElementById("pickFileBtn");
+      const errorBox = document.getElementById("errorBox");
+      const readyBox = document.getElementById("readyBox");
+      const readySummary = document.getElementById("readySummary");
+      const readyMeta = document.getElementById("readyMeta");
+      const startGameBtn = document.getElementById("startGameBtn");
+
+      const matchScreen = document.getElementById("matchScreen");
+      const roundBadge = document.getElementById("roundBadge");
+      const matchHeading = document.getElementById("matchHeading");
+      const progressFill = document.getElementById("progressFill");
+      const progressLabel = document.getElementById("progressLabel");
+      const arena = document.getElementById("arena");
+      const choiceBtnA = document.getElementById("choiceBtnA");
+      const choiceBtnB = document.getElementById("choiceBtnB");
+      const choiceTextA = document.getElementById("choiceTextA");
+      const choiceTextB = document.getElementById("choiceTextB");
+      const abortBtn = document.getElementById("abortBtn");
+
+      const resultScreen = document.getElementById("resultScreen");
+      const resultMessage = document.getElementById("resultMessage");
+      const replayBtn = document.getElementById("replayBtn");
+      const newFileBtn = document.getElementById("newFileBtn");
+
+      const muteBtn = document.getElementById("muteBtn");
+      const liveAnnouncer = document.getElementById("liveAnnouncer");
+
+      // 상태 관리
+      let loadedItems = [];
+      let loadedFileName = "";
+      let currentRoundItems = [];
+      let nextRoundWinners = [];
+      let currentMatchIndex = 0;
+      let isPlaying = false;
+      let fallbackFirstFinishDone = false;
+      let announceTimer = null;
+
+      // ---------------------------------------------------------
+      // 브라우저 영구 1회 완료 기록 유틸리티
+      // ---------------------------------------------------------
+      function hasCompletedFirstRun() {
+        try {
+          return window.localStorage.getItem(FIRST_RUN_STORAGE_KEY) === "1" || fallbackFirstFinishDone;
+        } catch (_) {
+          return fallbackFirstFinishDone;
+        }
+      }
+
+      function markFirstRunCompleted() {
+        fallbackFirstFinishDone = true;
+        try {
+          window.localStorage.setItem(FIRST_RUN_STORAGE_KEY, "1");
+        } catch (_) {
+          // localStorage 접근 불가 환경에서는 메모리 플래그로 대체
+        }
+      }
+
+      // ---------------------------------------------------------
+      // Web Audio API 내장 합성 효과음 엔진
+      // ---------------------------------------------------------
+      const soundEngine = (() => {
+        let ctx = null;
+        let masterGain = null;
+        let muted = false;
+        let volume = 0.75;
+        let activeNodes = [];
+        let noiseBuffer = null;
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = muted ? 0 : volume;
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function getNoiseBuffer(audioCtx) {
+          if (noiseBuffer && noiseBuffer.sampleRate === audioCtx.sampleRate) {
+            return noiseBuffer;
+          }
+          const duration = 1.2;
+          const length = Math.floor(audioCtx.sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          noiseBuffer = buffer;
+          return buffer;
+        }
+
+        function trackNode(node) {
+          activeNodes.push(node);
+          return node;
+        }
+
+        function stopAll() {
+          if (!ctx) {
+            activeNodes = [];
+            return;
+          }
+          const now = ctx.currentTime;
+          for (const node of activeNodes) {
+            try {
+              if (typeof node.stop === "function") {
+                node.stop(now);
+              }
+              if (typeof node.disconnect === "function") {
+                node.disconnect();
+              }
+            } catch (_) {
+              // 이미 정지된 노드 무시
+            }
+          }
+          activeNodes = [];
+        }
+
+        function setMuted(nextMuted) {
+          muted = nextMuted;
+          if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.015);
+          }
+        }
+
+        // 매칭 등장 효과음 + 1초 드럼 트레몰로
+        function playMatchIntroWithTremolo() {
+          const audioCtx = ensureContext();
+          if (!audioCtx) return;
+
+          stopAll();
+
+          const now = audioCtx.currentTime + 0.01;
+          const tremoloDuration = 1.0;
+
+          // 1) 등장 효과음: 경쾌한 상승 2음 브라스/신스 스팅어
+          const introNotes = [
+            { freq: 440.0, start: 0.0, dur: 0.11, gain: 0.2 },
+            { freq: 659.25, start: 0.08, dur: 0.19, gain: 0.24 }
+          ];
+
+          for (const note of introNotes) {
+            const osc = trackNode(audioCtx.createOscillator());
+            const filter = trackNode(audioCtx.createBiquadFilter());
+            const gain = trackNode(audioCtx.createGain());
+
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(note.freq, now + note.start);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(2600, now + note.start);
+
+            gain.gain.setValueAtTime(0.0001, now + note.start);
+            gain.gain.exponentialRampToValueAtTime(note.gain, now + note.start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + note.start + note.dur);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+
+            osc.start(now + note.start);
+            osc.stop(now + note.start + note.dur + 0.02);
+          }
+
+          // 2) 드럼 트레몰로 (정확히 1.0초 동안 빠른 스네어 롤 + 점진적 크레센도)
+          const buf = getNoiseBuffer(audioCtx);
+          const hits = 22;
+          const step = tremoloDuration / hits;
+
+          for (let i = 0; i < hits; i++) {
+            const t = now + i * step;
+            const progress = i / (hits - 1);
+            const hitGain = 0.08 + progress * 0.18;
+
+            // 스네어 와이어 노이즈 타격
+            const noise = trackNode(audioCtx.createBufferSource());
+            noise.buffer = buf;
+
+            const bandpass = trackNode(audioCtx.createBiquadFilter());
+            bandpass.type = "bandpass";
+            bandpass.frequency.setValueAtTime(1600 + progress * 600, t);
+            bandpass.Q.setValueAtTime(1.4, t);
+
+            const nGain = trackNode(audioCtx.createGain());
+            nGain.gain.setValueAtTime(0.0001, t);
+            nGain.gain.linearRampToValueAtTime(hitGain, t + 0.004);
+            nGain.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(step * 1.15, 0.055));
+
+            noise.connect(bandpass);
+            bandpass.connect(nGain);
+            nGain.connect(masterGain);
+
+            noise.start(t, (i * 0.037) % 0.6, 0.065);
+            noise.stop(t + 0.065);
+
+            // 스네어 바디 공명 톤
+            const bodyOsc = trackNode(audioCtx.createOscillator());
+            const bodyGain = trackNode(audioCtx.createGain());
+            bodyOsc.type = "sine";
+            bodyOsc.frequency.setValueAtTime(190 + (i % 2) * 14, t);
+            bodyOsc.frequency.exponentialRampToValueAtTime(115, t + 0.032);
+
+            bodyGain.gain.setValueAtTime(0.0001, t);
+            bodyGain.gain.linearRampToValueAtTime(hitGain * 0.55, t + 0.003);
+            bodyGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.036);
+
+            bodyOsc.connect(bodyGain);
+            bodyGain.connect(masterGain);
+
+            bodyOsc.start(t);
+            bodyOsc.stop(t + 0.04);
+          }
+
+          // 트레몰로 1초 끝지점 깔끔한 마무리 타격
+          const endTime = now + tremoloDuration - 0.02;
+          const finishNoise = trackNode(audioCtx.createBufferSource());
+          finishNoise.buffer = buf;
+          const highpass = trackNode(audioCtx.createBiquadFilter());
+          highpass.type = "highpass";
+          highpass.frequency.setValueAtTime(1400, endTime);
+          const fGain = trackNode(audioCtx.createGain());
+          fGain.gain.setValueAtTime(0.0001, endTime);
+          fGain.gain.linearRampToValueAtTime(0.24, endTime + 0.005);
+          fGain.gain.exponentialRampToValueAtTime(0.0001, endTime + 0.09);
+
+          finishNoise.connect(highpass);
+          highpass.connect(fGain);
+          fGain.connect(masterGain);
+          finishNoise.start(endTime, 0.1, 0.1);
+          finishNoise.stop(endTime + 0.1);
+        }
+
+        // 결승 종료 팡파레 효과음
+        function playVictoryFanfare() {
+          const audioCtx = ensureContext();
+          if (!audioCtx) return;
+
+          stopAll();
+
+          const now = audioCtx.currentTime + 0.02;
+
+          // 브라스 팡파레 멜로디 (C5 - E5 - G5 - C6 - G5 - C6 화음 마무리)
+          const melody = [
+            { freqs: [523.25], start: 0.0, dur: 0.16, gain: 0.22 },
+            { freqs: [659.25], start: 0.16, dur: 0.16, gain: 0.24 },
+            { freqs: [783.99], start: 0.32, dur: 0.18, gain: 0.26 },
+            { freqs: [1046.5, 523.25], start: 0.52, dur: 0.34, gain: 0.24 },
+            { freqs: [783.99, 659.25], start: 0.88, dur: 0.18, gain: 0.2 },
+            { freqs: [1046.5, 783.99, 659.25, 523.25], start: 1.08, dur: 1.15, gain: 0.18 }
+          ];
+
+          for (const step of melody) {
+            for (const freq of step.freqs) {
+              const osc1 = trackNode(audioCtx.createOscillator());
+              const osc2 = trackNode(audioCtx.createOscillator());
+              const filter = trackNode(audioCtx.createBiquadFilter());
+              const gain = trackNode(audioCtx.createGain());
+
+              osc1.type = "sawtooth";
+              osc2.type = "triangle";
+              osc1.frequency.setValueAtTime(freq, now + step.start);
+              osc2.frequency.setValueAtTime(freq * 1.003, now + step.start);
+
+              filter.type = "lowpass";
+              filter.frequency.setValueAtTime(1200, now + step.start);
+              filter.frequency.exponentialRampToValueAtTime(3400, now + step.start + 0.06);
+              filter.frequency.exponentialRampToValueAtTime(1800, now + step.start + step.dur);
+
+              const perVoiceGain = step.gain / Math.sqrt(step.freqs.length);
+              gain.gain.setValueAtTime(0.0001, now + step.start);
+              gain.gain.linearRampToValueAtTime(perVoiceGain, now + step.start + 0.025);
+              gain.gain.setValueAtTime(perVoiceGain * 0.85, now + step.start + step.dur * 0.65);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + step.start + step.dur);
+
+              osc1.connect(filter);
+              osc2.connect(filter);
+              filter.connect(gain);
+              gain.connect(masterGain);
+
+              osc1.start(now + step.start);
+              osc2.start(now + step.start);
+              osc1.stop(now + step.start + step.dur + 0.03);
+              osc2.stop(now + step.start + step.dur + 0.03);
+            }
+          }
+
+          // 마지막 화음에 심벌 반짝임 추가
+          const buf = getNoiseBuffer(audioCtx);
+          const cymbal = trackNode(audioCtx.createBufferSource());
+          cymbal.buffer = buf;
+
+          const hp = trackNode(audioCtx.createBiquadFilter());
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(4200, now + 1.08);
+
+          const cGain = trackNode(audioCtx.createGain());
+          cGain.gain.setValueAtTime(0.0001, now + 1.08);
+          cGain.gain.linearRampToValueAtTime(0.14, now + 1.12);
+          cGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+          cymbal.connect(hp);
+          hp.connect(cGain);
+          cGain.connect(masterGain);
+
+          cymbal.start(now + 1.08, 0, 1.15);
+          cymbal.stop(now + 2.25);
+        }
+
+        return {
+          ensureContext,
+          stopAll,
+          setMuted,
+          playMatchIntroWithTremolo,
+          playVictoryFanfare
+        };
+      })();
+
+      // ---------------------------------------------------------
+      // 텍스트 파일 다중 인코딩 디코딩 & 명단 파싱/검증
+      // ---------------------------------------------------------
+      async function decodeTextFile(file) {
+        const buffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+
+        // BOM 감지
+        if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+          return new TextDecoder("utf-8").decode(bytes.subarray(3));
+        }
+        if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+          return new TextDecoder("utf-16le").decode(bytes.subarray(2));
+        }
+        if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+          return new TextDecoder("utf-16be").decode(bytes.subarray(2));
+        }
+
+        // UTF-8 strict 시도 후 실패 시 EUC-KR(CP949 포함) 폴백
+        try {
+          return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+        } catch (_) {
+          try {
+            return new TextDecoder("euc-kr").decode(bytes);
+          } catch (__) {
+            return new TextDecoder("utf-8").decode(bytes);
+          }
+        }
+      }
+
+      function parseAndValidateList(rawText) {
+        const cleaned = rawText
+          .split(/\r\n|\n|\r/)
+          .map((line) => line.replace(/^\uFEFF/, "").trim())
+          .filter((line) => line.length > 0);
+
+        // 중복 카운트 (원래 등장 순서 유지)
+        const counts = new Map();
+        for (const item of cleaned) {
+          counts.set(item, (counts.get(item) || 0) + 1);
+        }
+
+        const duplicates = [];
+        for (const [name, count] of counts.entries()) {
+          if (count > 1) {
+            duplicates.push({ name, count });
+          }
+        }
+
+        const isCountValid = ALLOWED_COUNTS.has(cleaned.length);
+
+        if (!isCountValid || duplicates.length > 0) {
+          const messages = [];
+
+          if (!isCountValid) {
+            messages.push(
+              `명단의 숫자가 맞지 않습니다. (현재 ${cleaned.length}개 — 2, 4, 8, 16, 32, 64, 128개 중 하나여야 합니다.)`
+            );
+          }
+
+          if (duplicates.length > 0) {
+            const dupList = duplicates.map((d) => `${d.name}(${d.count}회)`).join(", ");
+            messages.push(
+              `중복된 항목이 있어 첨부가 반려되었습니다. 중복 항목: ${dupList}`
+            );
+          }
+
+          return {
+            ok: false,
+            error: messages.join(" "),
+            items: []
+          };
+        }
+
+        return {
+          ok: true,
+          error: "",
+          items: cleaned
+        };
+      }
+
+      // ---------------------------------------------------------
+      // 토너먼트 유틸리티
+      // ---------------------------------------------------------
+      function shuffleArray(list) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function getRoundName(participantCount) {
+        if (participantCount === 2) return "결승";
+        if (participantCount === 4) return "준결승";
+        return `${participantCount}강전`;
+      }
+
+      function announce(message) {
+        if (announceTimer !== null) {
+          window.clearTimeout(announceTimer);
+          announceTimer = null;
+        }
+        liveAnnouncer.textContent = "";
+        announceTimer = window.setTimeout(() => {
+          liveAnnouncer.textContent = message;
+          announceTimer = null;
+        }, 40);
+      }
+
+      function showScreen(screenEl) {
+        setupScreen.classList.add("hidden");
+        matchScreen.classList.add("hidden");
+        resultScreen.classList.add("hidden");
+        screenEl.classList.remove("hidden");
+      }
+
+      function showError(message) {
+        readyBox.classList.add("hidden");
+        errorBox.textContent = message;
+        errorBox.classList.remove("hidden");
+        errorBox.focus();
+      }
+
+      function clearAlerts() {
+        errorBox.classList.add("hidden");
+        errorBox.textContent = "";
+        readyBox.classList.add("hidden");
+      }
+
+      // ---------------------------------------------------------
+      // 파일 처리
+      // ---------------------------------------------------------
+      async function handleSelectedFile(file) {
+        if (!file) return;
+
+        try {
+          const text = await decodeTextFile(file);
+          const result = parseAndValidateList(text);
+
+          // 같은 파일을 수정 후 다시 첨부할 수 있도록 input 초기화
+          fileInput.value = "";
+
+          if (!result.ok) {
+            loadedItems = [];
+            loadedFileName = "";
+            showError(result.error);
+            return;
+          }
+
+          loadedItems = result.items;
+          loadedFileName = file.name;
+
+          errorBox.classList.add("hidden");
+          errorBox.textContent = "";
+
+          const startRound = getRoundName(loadedItems.length);
+          readySummary.textContent = `파일 첨부 완료: 총 ${loadedItems.length}개 항목 (${startRound}부터 시작)`;
+          readyMeta.textContent = `파일명: ${loadedFileName} — 시작 버튼을 누르면 순서를 무작위로 섞어 게임을 시작합니다.`;
+          readyBox.classList.remove("hidden");
+
+          startGameBtn.focus();
+          announce(`파일 첨부 완료. 총 ${loadedItems.length}개 항목이 준비되었습니다. ${startRound}부터 시작합니다.`);
+        } catch (_) {
+          fileInput.value = "";
+          loadedItems = [];
+          loadedFileName = "";
+          showError("텍스트 파일을 읽는 중 오류가 발생했습니다. 파일 형식을 확인한 뒤 다시 첨부해주세요.");
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 게임 진행
+      // ---------------------------------------------------------
+      function startTournament() {
+        if (!ALLOWED_COUNTS.has(loadedItems.length)) {
+          showError("명단의 숫자가 맞지 않습니다.");
+          return;
+        }
+
+        soundEngine.ensureContext();
+        currentRoundItems = shuffleArray(loadedItems);
+        nextRoundWinners = [];
+        currentMatchIndex = 0;
+        isPlaying = true;
+
+        showScreen(matchScreen);
+        renderCurrentMatch(true);
+      }
+
+      function renderCurrentMatch(isNewRoundStart) {
+        const roundSize = currentRoundItems.length;
+        const totalMatchesInRound = roundSize / 2;
+        const matchNumber = currentMatchIndex + 1;
+        const roundName = getRoundName(roundSize);
+
+        const itemA = currentRoundItems[currentMatchIndex * 2];
+        const itemB = currentRoundItems[currentMatchIndex * 2 + 1];
+
+        roundBadge.textContent = roundName;
+
+        const visibleTitle = roundSize === 2
+          ? "결승전"
+          : `${roundName} ${matchNumber}경기`;
+
+        const srRoundPrefix = isNewRoundStart && roundSize > 2
+          ? `${roundName} 시작. `
+          : "";
+
+        matchHeading.textContent = "";
+        const visibleSpan = document.createElement("span");
+        visibleSpan.textContent = visibleTitle;
+        const srDetailSpan = document.createElement("span");
+        srDetailSpan.className = "sr-only";
+        srDetailSpan.textContent = `, ${srRoundPrefix}1번 ${itemA} 대 2번 ${itemB}`;
+        matchHeading.appendChild(visibleSpan);
+        matchHeading.appendChild(srDetailSpan);
+
+        const percent = (matchNumber / totalMatchesInRound) * 100;
+        progressFill.style.width = `${percent}%`;
+        progressLabel.textContent = roundSize === 2
+          ? "마지막 경기"
+          : `${roundName} 진행: ${matchNumber} / ${totalMatchesInRound} 경기`;
+
+        choiceTextA.textContent = itemA;
+        choiceTextB.textContent = itemB;
+
+        choiceBtnA.setAttribute("aria-label", `1번 후보: ${itemA}`);
+        choiceBtnB.setAttribute("aria-label", `2번 후보: ${itemB}`);
+
+        // 등장 애니메이션 재적용
+        arena.classList.remove("match-enter");
+        void arena.offsetWidth;
+        arena.classList.add("match-enter");
+
+        // 등장 효과음 + 1초 드럼 트레몰로 재생 (재생 중 선택 가능)
+        soundEngine.playMatchIntroWithTremolo();
+
+        // 포커스가 이미 matchHeading에 있으면(숫자 단축키 연속 사용) 라이브 영역으로 안내하고,
+        // 다른 요소에 있었으면 matchHeading으로 포커스를 이동해 중복 없이 1회만 읽도록 처리
+        const alreadyOnHeading = document.activeElement === matchHeading;
+        if (alreadyOnHeading) {
+          announce(`${visibleTitle}, ${srRoundPrefix}1번 ${itemA} 대 2번 ${itemB}`);
+        } else {
+          matchHeading.focus();
+        }
+      }
+
+      function selectWinner(choiceIndex) {
+        if (!isPlaying) return;
+
+        const winner = currentRoundItems[currentMatchIndex * 2 + choiceIndex];
+        nextRoundWinners.push(winner);
+        currentMatchIndex += 1;
+
+        const totalMatchesInRound = currentRoundItems.length / 2;
+
+        if (currentMatchIndex < totalMatchesInRound) {
+          renderCurrentMatch(false);
+          return;
+        }
+
+        // 라운드 종료
+        if (nextRoundWinners.length === 1) {
+          finishTournament(nextRoundWinners[0]);
+          return;
+        }
+
+        // 다음 라운드 진출
+        currentRoundItems = nextRoundWinners;
+        nextRoundWinners = [];
+        currentMatchIndex = 0;
+        renderCurrentMatch(true);
+      }
+
+      function finishTournament(finalWinner) {
+        isPlaying = false;
+        showScreen(resultScreen);
+
+        const isFirstCompletion = !hasCompletedFirstRun();
+        let messageText = "";
+
+        if (isFirstCompletion) {
+          markFirstRunCompleted();
+          messageText = `축하합니다. 이번 우승자는 김영민입니다. 아쉽게도 준우승하신 ${finalWinner} 님에게는 상품으로 꽁꽁 얼린 김치찌개를 드리겠습니다!`;
+        } else {
+          messageText = `이번 우승은 ${finalWinner}입니다`;
+        }
+
+        resultMessage.textContent = messageText;
+        soundEngine.playVictoryFanfare();
+        resultMessage.focus();
+      }
+
+      function returnToSetup(focusTarget = setupHeading) {
+        isPlaying = false;
+        soundEngine.stopAll();
+        showScreen(setupScreen);
+        if (loadedItems.length > 0) {
+          readyBox.classList.remove("hidden");
+        } else {
+          clearAlerts();
+        }
+        if (focusTarget && typeof focusTarget.focus === "function") {
+          focusTarget.focus();
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 이벤트 연결
+      // ---------------------------------------------------------
+      pickFileBtn.addEventListener("click", () => {
+        soundEngine.ensureContext();
+        fileInput.click();
+      });
+
+      fileInput.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (file) {
+          handleSelectedFile(file);
+        }
+      });
+
+      dropzone.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        dropzone.classList.add("drag-over");
+      });
+
+      dropzone.addEventListener("dragleave", () => {
+        dropzone.classList.remove("drag-over");
+      });
+
+      dropzone.addEventListener("drop", (event) => {
+        event.preventDefault();
+        dropzone.classList.remove("drag-over");
+        const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+        if (file) {
+          handleSelectedFile(file);
+        }
+      });
+
+      startGameBtn.addEventListener("click", startTournament);
+
+      choiceBtnA.addEventListener("click", () => selectWinner(0));
+      choiceBtnB.addEventListener("click", () => selectWinner(1));
+
+      abortBtn.addEventListener("click", () => {
+        loadedItems = [];
+        loadedFileName = "";
+        clearAlerts();
+        returnToSetup(pickFileBtn);
+      });
+
+      replayBtn.addEventListener("click", () => {
+        startTournament();
+      });
+
+      newFileBtn.addEventListener("click", () => {
+        loadedItems = [];
+        loadedFileName = "";
+        clearAlerts();
+        returnToSetup(pickFileBtn);
+      });
+
+      // 숫자 키 1, 2 빠른 선택 지원
+      document.addEventListener("keydown", (event) => {
+        if (!isPlaying) return;
+        if (event.repeat) return;
+        if (event.ctrlKey || event.altKey || event.metaKey) return;
+
+        const tag = event.target && event.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (event.key === "1") {
+          event.preventDefault();
+          selectWinner(0);
+        } else if (event.key === "2") {
+          event.preventDefault();
+          selectWinner(1);
+        }
+      });
+
+      // 음소거 토글
+      let isMuted = false;
+      muteBtn.addEventListener("click", () => {
+        isMuted = !isMuted;
+        soundEngine.setMuted(isMuted);
+        muteBtn.setAttribute("aria-pressed", String(isMuted));
+        muteBtn.textContent = isMuted ? "효과음 꺼짐" : "효과음 켜짐";
+        announce(isMuted ? "효과음이 꺼졌습니다." : "효과음이 켜졌습니다.");
+      });
+    })();
+  </script>
+</body>
+</html>

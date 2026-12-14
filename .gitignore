@@ -1,0 +1,9 @@
+# 로컬 개발노트 및 참고 문서 (GitHub 배포 제외)
+*개발노트*.txt
+error.log
+
+# OS 및 임시 파일
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
