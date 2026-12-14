@@ -541,7 +541,7 @@
         </div>
       </div>
 
-      <div class="audio-controls" role="group" aria-label="효과음 설정">
+      <div class="audio-controls">
         <button id="muteBtn" type="button" class="btn-ghost" aria-pressed="false">
           효과음 켜짐
         </button>
@@ -550,7 +550,7 @@
 
     <main>
       <!-- 1. 파일 첨부 화면 -->
-      <section id="setupScreen" class="panel" aria-labelledby="setupHeading">
+      <div id="setupScreen" class="panel">
         <h2 id="setupHeading" class="setup-title" tabindex="-1">명단 파일 첨부</h2>
         <p class="setup-desc">
           항목이 한 줄에 하나씩 적힌 텍스트 파일(.txt)을 불러오세요.
@@ -579,10 +579,11 @@
             월드컵 시작
           </button>
         </div>
-      </section>
+      </div>
 
       <!-- 2. 토너먼트 진행 화면 -->
-      <section id="matchScreen" class="panel hidden" aria-labelledby="matchHeading">
+      <div id="matchScreen" class="panel hidden">
+        <span id="focusReset" class="sr-only" tabindex="-1"></span>
         <div class="match-header">
           <div id="roundBadge" class="round-badge" aria-hidden="true">16강전</div>
           <h2 id="matchHeading" class="match-heading" tabindex="-1"></h2>
@@ -609,13 +610,13 @@
         </div>
 
         <div class="match-footer">
-          <span>조작 안내: 버튼 클릭, Tab과 Enter, 또는 숫자 키 1·2로 선택할 수 있습니다.</span>
+          <span>조작 안내: 버튼 클릭, Tab과 Enter, 또는 숫자 키나 키패드의 숫자 키 1, 2로 선택할 수 있습니다.</span>
           <button id="abortBtn" type="button" class="btn-ghost">다른 파일 불러오기</button>
         </div>
-      </section>
+      </div>
 
       <!-- 3. 우승 결과 화면 -->
-      <section id="resultScreen" class="panel result-panel hidden" aria-labelledby="resultMessage">
+      <div id="resultScreen" class="panel result-panel hidden">
         <div class="trophy-badge" aria-hidden="true">&#127942;</div>
         <p id="resultKicker" class="result-kicker">최종 결과</p>
         <h2 id="resultMessage" class="result-message" tabindex="-1"></h2>
@@ -628,7 +629,7 @@
             새 파일 불러오기
           </button>
         </div>
-      </section>
+      </div>
     </main>
 
     <!-- 스크린리더 보조 안내 영역 -->
@@ -640,21 +641,6 @@
       "use strict";
 
       const ALLOWED_COUNTS = new Set([2, 4, 8, 16, 32, 64, 128]);
-      const FIRST_RUN_STORAGE_KEY = "myWorldCup_v1_firstFinishDone";
-
-      // 제작자 테스트용 숨겨진 초기화 파라미터 (?reset=1)
-      try {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("reset") === "1") {
-          window.localStorage.removeItem(FIRST_RUN_STORAGE_KEY);
-          params.delete("reset");
-          const cleanQuery = params.toString();
-          const cleanUrl = window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash;
-          window.history.replaceState({}, "", cleanUrl);
-        }
-      } catch (_) {
-        // 스토리지 또는 히스토리 접근이 제한된 환경에서는 무시
-      }
 
       // DOM 요소
       const setupScreen = document.getElementById("setupScreen");
@@ -669,6 +655,7 @@
       const startGameBtn = document.getElementById("startGameBtn");
 
       const matchScreen = document.getElementById("matchScreen");
+      const focusReset = document.getElementById("focusReset");
       const roundBadge = document.getElementById("roundBadge");
       const matchHeading = document.getElementById("matchHeading");
       const progressFill = document.getElementById("progressFill");
@@ -695,28 +682,8 @@
       let nextRoundWinners = [];
       let currentMatchIndex = 0;
       let isPlaying = false;
-      let fallbackFirstFinishDone = false;
       let announceTimer = null;
-
-      // ---------------------------------------------------------
-      // 브라우저 영구 1회 완료 기록 유틸리티
-      // ---------------------------------------------------------
-      function hasCompletedFirstRun() {
-        try {
-          return window.localStorage.getItem(FIRST_RUN_STORAGE_KEY) === "1" || fallbackFirstFinishDone;
-        } catch (_) {
-          return fallbackFirstFinishDone;
-        }
-      }
-
-      function markFirstRunCompleted() {
-        fallbackFirstFinishDone = true;
-        try {
-          window.localStorage.setItem(FIRST_RUN_STORAGE_KEY, "1");
-        } catch (_) {
-          // localStorage 접근 불가 환경에서는 메모리 플래그로 대체
-        }
-      }
+      let focusTimer = null;
 
       // ---------------------------------------------------------
       // Web Audio API 내장 합성 효과음 엔진
@@ -1097,6 +1064,13 @@
         }, 40);
       }
 
+      function clearFocusTimer() {
+        if (focusTimer !== null) {
+          window.clearTimeout(focusTimer);
+          focusTimer = null;
+        }
+      }
+
       function showScreen(screenEl) {
         setupScreen.classList.add("hidden");
         matchScreen.classList.add("hidden");
@@ -1214,8 +1188,8 @@
         choiceTextA.textContent = itemA;
         choiceTextB.textContent = itemB;
 
-        choiceBtnA.setAttribute("aria-label", `1번 후보: ${itemA}`);
-        choiceBtnB.setAttribute("aria-label", `2번 후보: ${itemB}`);
+        choiceBtnA.setAttribute("aria-label", itemA);
+        choiceBtnB.setAttribute("aria-label", itemB);
 
         // 등장 애니메이션 재적용
         arena.classList.remove("match-enter");
@@ -1225,11 +1199,17 @@
         // 등장 효과음 + 1초 드럼 트레몰로 재생 (재생 중 선택 가능)
         soundEngine.playMatchIntroWithTremolo();
 
-        // 포커스가 이미 matchHeading에 있으면(숫자 단축키 연속 사용) 라이브 영역으로 안내하고,
-        // 다른 요소에 있었으면 matchHeading으로 포커스를 이동해 중복 없이 1회만 읽도록 처리
-        const alreadyOnHeading = document.activeElement === matchHeading;
-        if (alreadyOnHeading) {
-          announce(`${visibleTitle}, ${srRoundPrefix}1번 ${itemA} 대 2번 ${itemB}`);
+        // 후보 갱신 및 트레몰로 재생 시 항상 매치 헤딩으로 초점 이동
+        // (이미 matchHeading에 DOM 초점이 있는 경우에도 스크린리더가 헤딩으로 초점을 다시 가져오도록 재지정)
+        clearFocusTimer();
+        if (document.activeElement === matchHeading) {
+          focusReset.focus({ preventScroll: true });
+          focusTimer = window.setTimeout(() => {
+            focusTimer = null;
+            if (isPlaying) {
+              matchHeading.focus();
+            }
+          }, 30);
         } else {
           matchHeading.focus();
         }
@@ -1264,25 +1244,17 @@
 
       function finishTournament(finalWinner) {
         isPlaying = false;
+        clearFocusTimer();
         showScreen(resultScreen);
 
-        const isFirstCompletion = !hasCompletedFirstRun();
-        let messageText = "";
-
-        if (isFirstCompletion) {
-          markFirstRunCompleted();
-          messageText = `축하합니다. 이번 우승자는 김영민입니다. 아쉽게도 준우승하신 ${finalWinner} 님에게는 상품으로 꽁꽁 얼린 김치찌개를 드리겠습니다!`;
-        } else {
-          messageText = `이번 우승은 ${finalWinner}입니다`;
-        }
-
-        resultMessage.textContent = messageText;
+        resultMessage.textContent = `축하합니다! 이번 우승자는 ${finalWinner}입니다!`;
         soundEngine.playVictoryFanfare();
         resultMessage.focus();
       }
 
       function returnToSetup(focusTarget = setupHeading) {
         isPlaying = false;
+        clearFocusTimer();
         soundEngine.stopAll();
         showScreen(setupScreen);
         if (loadedItems.length > 0) {
@@ -1351,11 +1323,11 @@
         returnToSetup(pickFileBtn);
       });
 
-      // 숫자 키 1, 2 빠른 선택 지원
+      // 숫자 키 및 키패드 숫자 키 1, 2 빠른 선택 지원
       document.addEventListener("keydown", (event) => {
         if (!isPlaying) return;
         if (event.repeat) return;
-        if (event.ctrlKey || event.altKey || event.metaKey) return;
+        if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
 
         const tag = event.target && event.target.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
