@@ -279,6 +279,145 @@
       color: var(--text-secondary);
     }
 
+    .setup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* Direct Manual Input Section */
+    .manual-section {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 16px;
+      background: rgba(26, 38, 66, 0.72);
+      border: 1px solid var(--border-strong);
+    }
+
+    .manual-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .manual-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+
+    .manual-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .manual-status {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .manual-status.is-error {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: var(--accent-rose);
+      color: #fecdd3;
+    }
+
+    .manual-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .candidate-list-wrap {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .candidate-list-empty {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .candidate-list-empty:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .candidate-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .candidate-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .candidate-item-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .candidate-item-name:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .btn-delete {
+      flex-shrink: 0;
+      background: rgba(251, 113, 133, 0.16);
+      color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-delete:hover {
+      background: rgba(251, 113, 133, 0.28);
+      border-color: var(--accent-rose);
+    }
+
     /* Match Screen */
     .match-header {
       text-align: center;
@@ -537,7 +676,7 @@
         <div class="brand-icon" aria-hidden="true">W</div>
         <div>
           <h1 class="brand-title">마이월드컵</h1>
-          <p class="brand-sub">텍스트 파일 명단으로 즐기는 나만의 토너먼트</p>
+          <p class="brand-sub">나만의 후보 명단으로 즐기는 토너먼트</p>
         </div>
       </div>
 
@@ -549,23 +688,73 @@
     </header>
 
     <main>
-      <!-- 1. 파일 첨부 화면 -->
+      <!-- 1. 명단 준비 화면 -->
       <div id="setupScreen" class="panel">
-        <h2 id="setupHeading" class="setup-title" tabindex="-1">명단 파일 첨부</h2>
+        <h2 id="setupHeading" class="setup-title" tabindex="-1">후보 명단 준비</h2>
         <p class="setup-desc">
-          항목이 한 줄에 하나씩 적힌 텍스트 파일(.txt)을 불러오세요.
-          빈 줄과 앞뒤 공백은 자동으로 정리됩니다.
+          항목이 한 줄에 하나씩 적힌 텍스트 파일(.txt)을 첨부하거나, 아래에서 후보를 직접 입력해 월드컵을 시작할 수 있습니다.
         </p>
 
         <div id="dropzone" class="dropzone">
-          <p class="dropzone-hint">텍스트 파일을 이 영역에 끌어다 놓거나 아래 버튼으로 선택하세요.</p>
-          <input id="fileInput" type="file" accept=".txt,text/plain" class="sr-only">
-          <button id="pickFileBtn" type="button" class="btn-primary">
-            텍스트 파일 선택
-          </button>
+          <p class="dropzone-hint">텍스트 파일을 이 영역에 끌어다 놓거나 아래 버튼으로 명단을 준비하세요.</p>
           <p class="allowed-counts">
             지원 명단 개수: 2개, 4개, 8개, 16개, 32개, 64개, 128개 (중복 항목 불가)
           </p>
+          <input id="fileInput" type="file" accept=".txt,text/plain" class="hidden" tabindex="-1" aria-hidden="true">
+          <div class="setup-actions">
+            <button id="pickFileBtn" type="button" class="btn-primary">
+              텍스트 파일 첨부
+            </button>
+            <button
+              id="toggleManualBtn"
+              type="button"
+              class="btn-secondary"
+              aria-expanded="false"
+              aria-controls="manualSection"
+            >
+              직접 입력하기
+            </button>
+          </div>
+        </div>
+
+        <div id="manualSection" class="manual-section hidden">
+          <form id="manualForm" class="manual-form" novalidate>
+            <label for="manualInput" class="sr-only">후보 이름 입력</label>
+            <input
+              id="manualInput"
+              type="text"
+              class="manual-input"
+              placeholder="후보 이름을 입력하고 Enter를 누르세요"
+              autocomplete="off"
+              enterkeyhint="done"
+              maxlength="100"
+            >
+            <button id="addCandidateBtn" type="submit" class="btn-primary">
+              추가하기
+            </button>
+          </form>
+
+          <p id="manualStatus" class="manual-status">현재 0번까지 입력됨.</p>
+
+          <div class="manual-actions">
+            <button id="manualStartBtn" type="button" class="btn-primary">
+              게임 시작하기
+            </button>
+            <button
+              id="toggleCandidateListBtn"
+              type="button"
+              class="btn-secondary"
+              aria-expanded="false"
+              aria-controls="candidateListWrap"
+            >
+              후보 확인하기
+            </button>
+          </div>
+
+          <div id="candidateListWrap" class="candidate-list-wrap hidden">
+            <p id="candidateListEmpty" class="candidate-list-empty" tabindex="-1">아직 등록된 후보가 없습니다.</p>
+            <ul id="candidateList" class="candidate-list hidden"></ul>
+          </div>
         </div>
 
         <div id="errorBox" class="alert-box alert-error hidden" role="alert" aria-live="assertive" tabindex="-1"></div>
@@ -611,7 +800,7 @@
 
         <div class="match-footer">
           <span>조작 안내: 버튼 클릭, Tab과 Enter, 또는 숫자 키나 키패드의 숫자 키 1, 2로 선택할 수 있습니다.</span>
-          <button id="abortBtn" type="button" class="btn-ghost">다른 파일 불러오기</button>
+          <button id="abortBtn" type="button" class="btn-ghost">명단 다시 준비하기</button>
         </div>
       </div>
 
@@ -626,7 +815,7 @@
             같은 명단으로 다시 하기
           </button>
           <button id="newFileBtn" type="button" class="btn-secondary">
-            새 파일 불러오기
+            새 명단으로 하기
           </button>
         </div>
       </div>
@@ -663,6 +852,17 @@
       const dropzone = document.getElementById("dropzone");
       const fileInput = document.getElementById("fileInput");
       const pickFileBtn = document.getElementById("pickFileBtn");
+      const toggleManualBtn = document.getElementById("toggleManualBtn");
+      const manualSection = document.getElementById("manualSection");
+      const manualForm = document.getElementById("manualForm");
+      const manualInput = document.getElementById("manualInput");
+      const addCandidateBtn = document.getElementById("addCandidateBtn");
+      const manualStatus = document.getElementById("manualStatus");
+      const manualStartBtn = document.getElementById("manualStartBtn");
+      const toggleCandidateListBtn = document.getElementById("toggleCandidateListBtn");
+      const candidateListWrap = document.getElementById("candidateListWrap");
+      const candidateListEmpty = document.getElementById("candidateListEmpty");
+      const candidateList = document.getElementById("candidateList");
       const errorBox = document.getElementById("errorBox");
       const readyBox = document.getElementById("readyBox");
       const readySummary = document.getElementById("readySummary");
@@ -693,6 +893,11 @@
       // 상태 관리
       let loadedItems = [];
       let loadedFileName = "";
+      let loadedSource = "";
+      let manualItems = [];
+      let isManualOpen = false;
+      let isCandidateListOpen = false;
+      let isComposingManual = false;
       let currentRoundItems = [];
       let nextRoundWinners = [];
       let currentMatchIndex = 0;
@@ -1088,7 +1293,7 @@
         return `${participantCount}강전`;
       }
 
-      function announce(message) {
+      function announce(message, delay = 40) {
         if (announceTimer !== null) {
           window.clearTimeout(announceTimer);
           announceTimer = null;
@@ -1097,7 +1302,7 @@
         announceTimer = window.setTimeout(() => {
           liveAnnouncer.textContent = message;
           announceTimer = null;
-        }, 40);
+        }, delay);
       }
 
       function clearFocusTimer() {
@@ -1128,6 +1333,168 @@
       }
 
       // ---------------------------------------------------------
+      // 직접 입력 관리
+      // ---------------------------------------------------------
+      function setManualStatus(message, isError = false) {
+        manualStatus.textContent = message;
+        manualStatus.classList.toggle("is-error", isError);
+      }
+
+      function renderManualCandidateList() {
+        candidateList.textContent = "";
+
+        if (manualItems.length === 0) {
+          candidateList.classList.add("hidden");
+          candidateListEmpty.classList.remove("hidden");
+          return;
+        }
+
+        candidateListEmpty.classList.add("hidden");
+        candidateList.classList.remove("hidden");
+
+        manualItems.forEach((name, idx) => {
+          const li = document.createElement("li");
+          li.className = "candidate-list-item";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "candidate-item-name";
+          nameSpan.tabIndex = -1;
+          nameSpan.textContent = name;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-delete";
+          delBtn.textContent = "삭제";
+          delBtn.setAttribute("aria-label", `${name} 삭제`);
+          delBtn.addEventListener("click", () => deleteManualCandidate(idx));
+
+          li.appendChild(nameSpan);
+          li.appendChild(delBtn);
+          candidateList.appendChild(li);
+        });
+      }
+
+      function setCandidateListOpen(open, shouldAnnounce = false) {
+        isCandidateListOpen = open;
+        toggleCandidateListBtn.setAttribute("aria-expanded", String(open));
+
+        if (open) {
+          renderManualCandidateList();
+          candidateListWrap.classList.remove("hidden");
+          if (shouldAnnounce) {
+            if (manualItems.length === 0) {
+              announce("후보 목록 열림. 아직 등록된 후보가 없습니다.");
+            } else {
+              announce(`후보 목록 열림. 총 ${manualItems.length}개의 후보가 있습니다.`);
+            }
+          }
+        } else {
+          candidateListWrap.classList.add("hidden");
+          if (shouldAnnounce) {
+            announce("후보 목록 닫힘.");
+          }
+        }
+      }
+
+      function setManualSectionOpen(open, focusInput = false) {
+        isManualOpen = open;
+        toggleManualBtn.setAttribute("aria-expanded", String(open));
+
+        if (open) {
+          clearAlerts();
+          manualSection.classList.remove("hidden");
+          if (isCandidateListOpen) {
+            renderManualCandidateList();
+          }
+          if (focusInput) {
+            manualInput.focus();
+          }
+        } else {
+          manualSection.classList.add("hidden");
+        }
+      }
+
+      function addManualCandidate() {
+        const value = manualInput.value.trim();
+
+        if (!value) {
+          const msg = "후보 이름을 입력해 주세요.";
+          setManualStatus(msg, true);
+          manualInput.value = "";
+          if (document.activeElement !== manualInput) {
+            manualInput.focus();
+            announce(msg, 120);
+          } else {
+            announce(msg);
+          }
+          return;
+        }
+
+        if (manualItems.includes(value)) {
+          const msg = "이미 추가한 후보입니다.";
+          setManualStatus(msg, true);
+          manualInput.value = "";
+          announce(msg);
+          return;
+        }
+
+        if (manualItems.length >= 128) {
+          const msg = "최대 128개까지만 입력할 수 있습니다. 현재 128번까지 입력됨.";
+          setManualStatus(msg, true);
+          manualInput.value = "";
+          announce(msg);
+          return;
+        }
+
+        manualItems.push(value);
+        manualInput.value = "";
+
+        const msg = `${value} 추가함. 현재 ${manualItems.length}번까지 입력됨.`;
+        setManualStatus(msg, false);
+
+        if (isCandidateListOpen) {
+          renderManualCandidateList();
+        }
+
+        announce(msg);
+      }
+
+      function deleteManualCandidate(index) {
+        if (index < 0 || index >= manualItems.length) return;
+
+        const [removed] = manualItems.splice(index, 1);
+        const msg = `${removed} 삭제함. 현재 ${manualItems.length}번까지 입력됨.`;
+        setManualStatus(msg, false);
+        renderManualCandidateList();
+
+        if (manualItems.length > 0) {
+          const nextIndex = Math.min(index, manualItems.length - 1);
+          const nameNodes = candidateList.querySelectorAll(".candidate-item-name");
+          if (nameNodes[nextIndex]) {
+            nameNodes[nextIndex].focus();
+          }
+        } else {
+          candidateListEmpty.focus();
+        }
+
+        announce(msg, 120);
+      }
+
+      function startManualTournament() {
+        if (!ALLOWED_COUNTS.has(manualItems.length)) {
+          const msg = `후보의 수가 맞지 않습니다. 현재 ${manualItems.length}개 입력됨. 2, 4, 8, 16, 32, 64, 128개 중 하나로 맞춰 주세요.`;
+          setManualStatus(msg, true);
+          announce(msg);
+          return;
+        }
+
+        loadedItems = manualItems.slice();
+        loadedFileName = "직접 입력";
+        loadedSource = "manual";
+        startTournament();
+      }
+
+      // ---------------------------------------------------------
       // 파일 처리
       // ---------------------------------------------------------
       async function handleSelectedFile(file) {
@@ -1143,13 +1510,17 @@
           if (!result.ok) {
             loadedItems = [];
             loadedFileName = "";
+            loadedSource = "";
+            setManualSectionOpen(false);
             showError(result.error);
             return;
           }
 
           loadedItems = result.items;
           loadedFileName = file.name;
+          loadedSource = "file";
 
+          setManualSectionOpen(false);
           errorBox.classList.add("hidden");
           errorBox.textContent = "";
 
@@ -1164,6 +1535,8 @@
           fileInput.value = "";
           loadedItems = [];
           loadedFileName = "";
+          loadedSource = "";
+          setManualSectionOpen(false);
           showError("텍스트 파일을 읽는 중 오류가 발생했습니다. 파일 형식을 확인한 뒤 다시 첨부해주세요.");
         }
       }
@@ -1303,7 +1676,7 @@
         clearFocusTimer();
         soundEngine.stopAll();
         showScreen(setupScreen);
-        if (loadedItems.length > 0) {
+        if (loadedSource === "file" && loadedItems.length > 0) {
           readyBox.classList.remove("hidden");
         } else {
           clearAlerts();
@@ -1319,6 +1692,34 @@
       pickFileBtn.addEventListener("click", () => {
         soundEngine.ensureContext();
         fileInput.click();
+      });
+
+      toggleManualBtn.addEventListener("click", () => {
+        soundEngine.ensureContext();
+        setManualSectionOpen(!isManualOpen, !isManualOpen);
+      });
+
+      manualInput.addEventListener("compositionstart", () => {
+        isComposingManual = true;
+      });
+
+      manualInput.addEventListener("compositionend", () => {
+        isComposingManual = false;
+      });
+
+      manualForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (isComposingManual) return;
+        addManualCandidate();
+      });
+
+      manualStartBtn.addEventListener("click", () => {
+        soundEngine.ensureContext();
+        startManualTournament();
+      });
+
+      toggleCandidateListBtn.addEventListener("click", () => {
+        setCandidateListOpen(!isCandidateListOpen, true);
       });
 
       fileInput.addEventListener("change", (event) => {
@@ -1352,10 +1753,17 @@
       choiceBtnB.addEventListener("click", () => selectWinner(1));
 
       abortBtn.addEventListener("click", () => {
+        const wasManual = loadedSource === "manual";
         loadedItems = [];
         loadedFileName = "";
+        loadedSource = "";
         clearAlerts();
-        returnToSetup(pickFileBtn);
+        if (wasManual) {
+          setManualSectionOpen(true, false);
+          returnToSetup(manualInput);
+        } else {
+          returnToSetup(pickFileBtn);
+        }
       });
 
       replayBtn.addEventListener("click", () => {
@@ -1363,10 +1771,17 @@
       });
 
       newFileBtn.addEventListener("click", () => {
+        const wasManual = loadedSource === "manual";
         loadedItems = [];
         loadedFileName = "";
+        loadedSource = "";
         clearAlerts();
-        returnToSetup(pickFileBtn);
+        if (wasManual) {
+          setManualSectionOpen(true, false);
+          returnToSetup(manualInput);
+        } else {
+          returnToSetup(pickFileBtn);
+        }
       });
 
       // 숫자 키 및 키패드 숫자 키 1, 2 빠른 선택 지원
