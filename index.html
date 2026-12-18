@@ -718,21 +718,25 @@
         </div>
 
         <div id="manualSection" class="manual-section hidden">
-          <form id="manualForm" class="manual-form" novalidate>
-            <label for="manualInput" class="sr-only">후보 이름 입력</label>
+          <div class="manual-form">
+            <label for="manualInput" class="sr-only">후보 입력</label>
             <input
               id="manualInput"
               type="text"
               class="manual-input"
-              placeholder="후보 이름을 입력하고 Enter를 누르세요"
+              placeholder="후보를 입력하고 Enter를 누르세요"
               autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              inputmode="text"
               enterkeyhint="done"
               maxlength="100"
             >
-            <button id="addCandidateBtn" type="submit" class="btn-primary">
+            <button id="addCandidateBtn" type="button" class="btn-primary">
               추가하기
             </button>
-          </form>
+          </div>
 
           <p id="manualStatus" class="manual-status">현재 0번까지 입력됨.</p>
 
@@ -839,7 +843,6 @@
       const pickFileBtn = document.getElementById("pickFileBtn");
       const toggleManualBtn = document.getElementById("toggleManualBtn");
       const manualSection = document.getElementById("manualSection");
-      const manualForm = document.getElementById("manualForm");
       const manualInput = document.getElementById("manualInput");
       const addCandidateBtn = document.getElementById("addCandidateBtn");
       const manualStatus = document.getElementById("manualStatus");
@@ -1382,7 +1385,7 @@
         const value = manualInput.value.trim();
 
         if (!value) {
-          const msg = "후보 이름을 입력해 주세요.";
+          const msg = "후보를 입력해 주세요.";
           setManualStatus(msg, true);
           manualInput.value = "";
           if (document.activeElement !== manualInput) {
@@ -1661,9 +1664,14 @@
         isComposingManual = false;
       });
 
-      manualForm.addEventListener("submit", (event) => {
+      manualInput.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        if (event.isComposing || isComposingManual || event.keyCode === 229) return;
         event.preventDefault();
-        if (isComposingManual) return;
+        addManualCandidate();
+      });
+
+      addCandidateBtn.addEventListener("click", () => {
         addManualCandidate();
       });
 
