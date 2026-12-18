@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#1e2d4f"/>
+      <stop offset="65%" stop-color="#10192d"/>
+      <stop offset="100%" stop-color="#090f1d"/>
+    </radialGradient>
+    <radialGradient id="goldAura" cx="50%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cupGold" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="35%" stop-color="#fbbf24"/>
+      <stop offset="75%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="cupHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="handleGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="baseGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="35%" stop-color="#fbbf24"/>
+      <stop offset="65%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)"/>
+  <rect x="8" y="8" width="496" height="496" rx="104" fill="none" stroke="#334b7a" stroke-width="4" stroke-opacity="0.55"/>
+  <circle cx="256" cy="220" r="190" fill="url(#goldAura)"/>
+
+  <!-- Trophy Group -->
+  <g filter="url(#softShadow)">
+    <!-- Left Handle -->
+    <path d="M168 134 H118 C100 134 90 148 92 168 C97 224 134 260 184 266"
+          fill="none" stroke="url(#handleGold)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right Handle -->
+    <path d="M344 134 H394 C412 134 422 148 420 168 C415 224 378 260 328 266"
+          fill="none" stroke="url(#handleGold)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cup Body -->
+    <path d="M158 106 H354 L344 214 C338 278 298 318 256 322 C214 318 174 278 168 214 Z"
+          fill="url(#cupGold)"/>
+
+    <!-- Top Rim -->
+    <rect x="148" y="96" width="216" height="24" rx="12" fill="url(#baseGold)"/>
+
+    <!-- Specular Shine on Cup -->
+    <path d="M180 128 H216 L211 212 C209 246 220 278 236 298 C206 284 185 250 182 210 Z"
+          fill="url(#cupHighlight)"/>
+
+    <!-- Subtle Star Emblem inside Cup -->
+    <polygon points="256,154 267,180 296,182 274,200 281,228 256,213 231,228 238,200 216,182 245,180"
+             fill="#fffbeb" fill-opacity="0.9"/>
+
+    <!-- Stem -->
+    <path d="M236 318 H276 L284 374 H228 Z" fill="url(#cupGold)"/>
+    <rect x="220" y="346" width="72" height="14" rx="7" fill="url(#baseGold)"/>
+
+    <!-- Pedestal Upper -->
+    <path d="M190 374 H322 L332 400 H180 Z" fill="url(#baseGold)"/>
+
+    <!-- Pedestal Lower -->
+    <rect x="164" y="396" width="184" height="32" rx="10" fill="url(#cupGold)"/>
+    <rect x="192" y="406" width="128" height="10" rx="5" fill="#78350f" fill-opacity="0.45"/>
+  </g>
+</svg>

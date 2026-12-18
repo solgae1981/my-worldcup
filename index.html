@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>마이월드컵</title>
+  <meta name="theme-color" content="#0b1120">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="My World Cup">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>My World Cup</title>
+  <link rel="icon" type="image/svg+xml" href="assets/trophy-icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.json">
   <style>
     :root {
       --bg-base: #0b1120;
@@ -81,22 +89,17 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-right: auto;
     }
 
-    .brand-icon {
+    .brand-trophy {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
-      color: #0b1120;
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      font-weight: 800;
+      border-radius: 11px;
       box-shadow: 0 6px 18px rgba(251, 191, 36, 0.25);
       flex-shrink: 0;
+      display: block;
     }
 
     .brand-title {
@@ -104,6 +107,18 @@
       font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+    }
+
+    .brand-solgae {
+      height: 22px;
+      width: auto;
+      flex-shrink: 0;
+      display: block;
+      margin-left: 2px;
+      filter: invert(1);
+      opacity: 0.62;
+      pointer-events: none;
+      user-select: none;
     }
 
     .btn-ghost {
@@ -801,8 +816,21 @@
   <div class="app-shell">
     <header class="app-header">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">W</div>
-        <h1 class="brand-title">마이월드컵</h1>
+        <img
+          src="assets/trophy-icon.svg"
+          alt=""
+          class="brand-trophy"
+          width="44"
+          height="44"
+          aria-hidden="true"
+        >
+        <h1 class="brand-title">My World Cup</h1>
+        <img
+          src="assets/solgae-mark.png"
+          alt=""
+          class="brand-solgae"
+          aria-hidden="true"
+        >
       </div>
 
       <button
@@ -816,9 +844,9 @@
       </button>
 
       <div id="guideBox" class="guide-box hidden">
-        <h2>마이월드컵 소개 및 사용 방법</h2>
+        <h2>My World Cup 소개 및 사용 방법</h2>
         <p>
-          마이월드컵은 다양한 주제의 이상형 월드컵 토너먼트를 설치 없이 바로 즐길 수 있는 웹앱입니다.
+          My World Cup은 다양한 주제의 이상형 월드컵 토너먼트를 설치 없이 바로 즐길 수 있는 웹앱입니다.
         </p>
         <ul>
           <li>게임 선택: 준비된 인기 월드컵 목록에서 원하는 제목을 누르면 바로 게임이 시작됩니다.</li>
