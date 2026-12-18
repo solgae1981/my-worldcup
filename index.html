@@ -72,9 +72,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px 16px;
       padding-bottom: 20px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -82,6 +82,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      margin-right: auto;
     }
 
     .brand-icon {
@@ -105,29 +106,13 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .audio-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 8px 14px;
-    }
-
     .btn-ghost {
-      background: transparent;
+      background: var(--bg-surface);
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.92rem;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -138,18 +123,48 @@
       border-color: var(--border-strong);
     }
 
+    .guide-box {
+      flex: 1 0 100%;
+      margin-top: 6px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .guide-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--accent-gold);
+    }
+
+    .guide-box p {
+      margin: 0 0 10px;
+    }
+
+    .guide-box ul {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
     .panel {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 32px;
+      padding: 28px 32px;
       box-shadow: var(--shadow-lg);
     }
 
@@ -157,24 +172,142 @@
       display: none !important;
     }
 
-    /* Upload / Setup Screen */
-    .setup-title {
-      margin: 0 0 10px;
-      font-size: 1.45rem;
-      font-weight: 800;
+    /* Update Notice */
+    .update-notice {
+      margin: 0 0 22px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.55;
     }
 
-    .setup-desc {
-      margin: 0 0 24px;
+    /* Mode Radio Group */
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-option:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .mode-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--accent-gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mode-option.is-selected {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .mode-option:focus-within {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .mode-option input[type="radio"]:focus-visible {
+      outline: none;
+    }
+
+    /* Preset Game List Section */
+    .preset-section {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(26, 38, 66, 0.55);
+      border: 1px solid var(--border-strong);
+    }
+
+    .preset-status {
+      margin: 0;
       color: var(--text-secondary);
-      font-size: 1rem;
+      font-size: 0.98rem;
+      font-weight: 600;
     }
 
+    .preset-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .preset-btn {
+      width: 100%;
+      min-height: 68px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-subtle);
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .preset-btn:active {
+      transform: translateY(0);
+    }
+
+    .preset-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .preset-arrow {
+      color: var(--accent-gold);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    /* Upload / File Section */
     .dropzone {
       border: 2px dashed var(--border-strong);
       border-radius: 16px;
       background: rgba(26, 38, 66, 0.55);
-      padding: 36px 24px;
+      padding: 32px 24px;
       text-align: center;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
@@ -185,14 +318,14 @@
     }
 
     .dropzone-hint {
-      margin: 0 0 18px;
+      margin: 0 0 12px;
       color: var(--text-secondary);
       font-size: 1rem;
     }
 
     .allowed-counts {
-      margin: 14px 0 0;
-      font-size: 0.9rem;
+      margin: 0 0 20px;
+      font-size: 0.92rem;
       color: var(--text-muted);
     }
 
@@ -279,18 +412,8 @@
       color: var(--text-secondary);
     }
 
-    .setup-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
     /* Direct Manual Input Section */
     .manual-section {
-      margin-top: 22px;
       padding: 22px;
       border-radius: 16px;
       background: rgba(26, 38, 66, 0.72);
@@ -632,6 +755,10 @@
         padding: 22px 18px;
       }
 
+      .mode-group {
+        grid-template-columns: 1fr;
+      }
+
       .arena {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -662,6 +789,7 @@
       .match-enter,
       .candidate-btn,
       .btn-primary,
+      .preset-btn,
       .progress-fill {
         animation: none;
         transition: none;
@@ -674,49 +802,64 @@
     <header class="app-header">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">W</div>
-        <div>
-          <h1 class="brand-title">마이월드컵</h1>
-          <p class="brand-sub">나만의 후보 명단으로 즐기는 토너먼트</p>
-        </div>
+        <h1 class="brand-title">마이월드컵</h1>
       </div>
 
-      <div class="audio-controls">
-        <button id="muteBtn" type="button" class="btn-ghost" aria-pressed="false">
-          효과음 켜짐
-        </button>
+      <button
+        id="toggleGuideBtn"
+        type="button"
+        class="btn-ghost"
+        aria-expanded="false"
+        aria-controls="guideBox"
+      >
+        사용 방법 및 앱 소개
+      </button>
+
+      <div id="guideBox" class="guide-box hidden">
+        <h2>마이월드컵 소개 및 사용 방법</h2>
+        <p>
+          마이월드컵은 다양한 주제의 이상형 월드컵 토너먼트를 설치 없이 바로 즐길 수 있는 웹앱입니다.
+        </p>
+        <ul>
+          <li>게임 선택: 준비된 인기 월드컵 목록에서 원하는 제목을 누르면 바로 게임이 시작됩니다.</li>
+          <li>직접 입력하기: 후보를 직접 하나씩 입력해 나만의 월드컵을 만들어 진행할 수 있습니다. (2, 4, 8, 16, 32, 64, 128개 지원)</li>
+          <li>텍스트 첨부하기: 한 줄에 후보 하나씩 적은 텍스트 파일(.txt)을 첨부해 바로 토너먼트를 시작할 수 있습니다.</li>
+          <li>경기 조작: 화면 버튼 클릭, Tab과 Enter, 또는 숫자 키나 키패드의 1번, 2번 키로 빠르게 선택할 수 있습니다.</li>
+        </ul>
       </div>
+
+      <button id="muteBtn" type="button" class="btn-ghost" aria-pressed="false">
+        효과음 켜짐
+      </button>
     </header>
 
     <main>
-      <!-- 1. 명단 준비 화면 -->
+      <!-- 1. 첫 화면 -->
       <div id="setupScreen" class="panel">
-        <h2 id="setupHeading" class="setup-title" tabindex="-1">후보 명단 준비</h2>
-        <p class="setup-desc">
-          항목이 한 줄에 하나씩 적힌 텍스트 파일(.txt)을 첨부하거나, 아래에서 후보를 직접 입력해 월드컵을 시작할 수 있습니다.
-        </p>
+        <p id="updateNotice" class="update-notice">업데이트 공지사항(26. 12. 18.) 게임 유형을 3가지로 확대함.</p>
 
-        <div id="dropzone" class="dropzone">
-          <p class="dropzone-hint">텍스트 파일을 이 영역에 끌어다 놓거나 아래 버튼으로 명단을 준비하세요.</p>
-          <p class="allowed-counts">
-            지원 명단 개수: 2개, 4개, 8개, 16개, 32개, 64개, 128개 (중복 항목 불가)
-          </p>
-          <input id="fileInput" type="file" accept=".txt,text/plain" class="hidden" tabindex="-1" aria-hidden="true">
-          <div class="setup-actions">
-            <button id="pickFileBtn" type="button" class="btn-primary">
-              텍스트 파일 첨부
-            </button>
-            <button
-              id="toggleManualBtn"
-              type="button"
-              class="btn-secondary"
-              aria-expanded="false"
-              aria-controls="manualSection"
-            >
-              직접 입력하기
-            </button>
-          </div>
+        <div class="mode-group" role="radiogroup" aria-label="게임 방식 선택">
+          <label class="mode-option is-selected" for="modePreset">
+            <input type="radio" name="gameMode" id="modePreset" value="preset" checked>
+            <span>게임 선택</span>
+          </label>
+          <label class="mode-option" for="modeManual">
+            <input type="radio" name="gameMode" id="modeManual" value="manual">
+            <span>직접 입력하기</span>
+          </label>
+          <label class="mode-option" for="modeFile">
+            <input type="radio" name="gameMode" id="modeFile" value="file">
+            <span>텍스트 첨부하기</span>
+          </label>
         </div>
 
+        <!-- 1-1. 게임 선택(리스트) 영역 -->
+        <div id="presetSection" class="preset-section">
+          <p id="presetStatus" class="preset-status">게임 목록을 불러오는 중입니다.</p>
+          <ul id="presetList" class="preset-list hidden"></ul>
+        </div>
+
+        <!-- 1-2. 직접 입력하기 영역 -->
         <div id="manualSection" class="manual-section hidden">
           <div class="manual-form">
             <label for="manualInput" class="sr-only">후보 입력</label>
@@ -761,17 +904,31 @@
           </div>
         </div>
 
-        <div id="errorBox" class="alert-box alert-error hidden" role="alert" aria-live="assertive" tabindex="-1"></div>
-
-        <div id="readyBox" class="alert-box alert-ready hidden" aria-live="polite">
-          <div class="ready-info">
-            <p id="readySummary"></p>
-            <p id="readyMeta" class="ready-meta"></p>
+        <!-- 1-3. 텍스트 첨부하기 영역 -->
+        <div id="fileSection" class="hidden">
+          <div id="dropzone" class="dropzone">
+            <p class="dropzone-hint">한 줄에 하나씩 후보가 적힌 텍스트 파일(.txt)을 끌어다 놓거나 아래 버튼으로 첨부하세요.</p>
+            <p class="allowed-counts">
+              지원 명단 개수: 2개, 4개, 8개, 16개, 32개, 64개, 128개 (중복 항목 불가)
+            </p>
+            <input id="fileInput" type="file" accept=".txt,text/plain" class="hidden" tabindex="-1" aria-hidden="true">
+            <button id="pickFileBtn" type="button" class="btn-primary">
+              텍스트 파일 첨부
+            </button>
           </div>
-          <button id="startGameBtn" type="button" class="btn-primary">
-            월드컵 시작
-          </button>
+
+          <div id="readyBox" class="alert-box alert-ready hidden" aria-live="polite">
+            <div class="ready-info">
+              <p id="readySummary"></p>
+              <p id="readyMeta" class="ready-meta"></p>
+            </div>
+            <button id="startGameBtn" type="button" class="btn-primary">
+              월드컵 시작
+            </button>
+          </div>
         </div>
+
+        <div id="errorBox" class="alert-box alert-error hidden" role="alert" aria-live="assertive" tabindex="-1"></div>
       </div>
 
       <!-- 2. 토너먼트 진행 화면 -->
@@ -804,7 +961,7 @@
 
         <div class="match-footer">
           <span>조작 안내: 버튼 클릭, Tab과 Enter, 또는 숫자 키나 키패드의 숫자 키 1, 2로 선택할 수 있습니다.</span>
-          <button id="abortBtn" type="button" class="btn-ghost">명단 다시 준비하기</button>
+          <button id="abortBtn" type="button" class="btn-ghost">처음 화면으로 돌아가기</button>
         </div>
       </div>
 
@@ -819,7 +976,7 @@
             같은 명단으로 다시 하기
           </button>
           <button id="newFileBtn" type="button" class="btn-secondary">
-            새 명단으로 하기
+            다른 게임 하기
           </button>
         </div>
       </div>
@@ -835,13 +992,31 @@
 
       const ALLOWED_COUNTS = new Set([2, 4, 8, 16, 32, 64, 128]);
 
+      // 로컬 file:// 직접 실행 시 외부 fetch 제한 대비 기본 폴백 게임
+      const FALLBACK_PRESET_GAMES = [
+        {
+          title: "야식 월드컵 8강",
+          file: "야식 월드컵 8강.txt",
+          count: 8,
+          items: ["치킨", "피자", "떡볶이", "족발", "보쌈", "라면", "곱창", "햄버거"]
+        }
+      ];
+
       // DOM 요소
+      const toggleGuideBtn = document.getElementById("toggleGuideBtn");
+      const guideBox = document.getElementById("guideBox");
+      const muteBtn = document.getElementById("muteBtn");
+
       const setupScreen = document.getElementById("setupScreen");
-      const setupHeading = document.getElementById("setupHeading");
-      const dropzone = document.getElementById("dropzone");
-      const fileInput = document.getElementById("fileInput");
-      const pickFileBtn = document.getElementById("pickFileBtn");
-      const toggleManualBtn = document.getElementById("toggleManualBtn");
+      const modePreset = document.getElementById("modePreset");
+      const modeManual = document.getElementById("modeManual");
+      const modeFile = document.getElementById("modeFile");
+      const modeRadios = [modePreset, modeManual, modeFile];
+
+      const presetSection = document.getElementById("presetSection");
+      const presetStatus = document.getElementById("presetStatus");
+      const presetList = document.getElementById("presetList");
+
       const manualSection = document.getElementById("manualSection");
       const manualInput = document.getElementById("manualInput");
       const addCandidateBtn = document.getElementById("addCandidateBtn");
@@ -851,11 +1026,16 @@
       const candidateListWrap = document.getElementById("candidateListWrap");
       const candidateListEmpty = document.getElementById("candidateListEmpty");
       const candidateList = document.getElementById("candidateList");
-      const errorBox = document.getElementById("errorBox");
+
+      const fileSection = document.getElementById("fileSection");
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const pickFileBtn = document.getElementById("pickFileBtn");
       const readyBox = document.getElementById("readyBox");
       const readySummary = document.getElementById("readySummary");
       const readyMeta = document.getElementById("readyMeta");
       const startGameBtn = document.getElementById("startGameBtn");
+      const errorBox = document.getElementById("errorBox");
 
       const matchScreen = document.getElementById("matchScreen");
       const focusReset = document.getElementById("focusReset");
@@ -875,15 +1055,18 @@
       const replayBtn = document.getElementById("replayBtn");
       const newFileBtn = document.getElementById("newFileBtn");
 
-      const muteBtn = document.getElementById("muteBtn");
       const liveAnnouncer = document.getElementById("liveAnnouncer");
 
       // 상태 관리
+      let currentMode = "preset";
+      let isGuideOpen = false;
+      let presetGames = [];
+      let isLoadingPreset = false;
+      let lastPresetFile = "";
       let loadedItems = [];
       let loadedFileName = "";
       let loadedSource = "";
       let manualItems = [];
-      let isManualOpen = false;
       let isCandidateListOpen = false;
       let isComposingManual = false;
       let currentRoundItems = [];
@@ -977,7 +1160,6 @@
           const now = audioCtx.currentTime + 0.01;
           const tremoloDuration = 1.0;
 
-          // 1) 등장 효과음: 경쾌한 상승 2음 브라스/신스 스팅어
           const introNotes = [
             { freq: 440.0, start: 0.0, dur: 0.11, gain: 0.2 },
             { freq: 659.25, start: 0.08, dur: 0.19, gain: 0.24 }
@@ -1006,7 +1188,6 @@
             osc.stop(now + note.start + note.dur + 0.02);
           }
 
-          // 2) 드럼 트레몰로 (정확히 1.0초 동안 빠른 스네어 롤 + 점진적 크레센도)
           const buf = getNoiseBuffer(audioCtx);
           const hits = 22;
           const step = tremoloDuration / hits;
@@ -1016,7 +1197,6 @@
             const progress = i / (hits - 1);
             const hitGain = 0.08 + progress * 0.18;
 
-            // 스네어 와이어 노이즈 타격
             const noise = trackNode(audioCtx.createBufferSource());
             noise.buffer = buf;
 
@@ -1037,7 +1217,6 @@
             noise.start(t, (i * 0.037) % 0.6, 0.065);
             noise.stop(t + 0.065);
 
-            // 스네어 바디 공명 톤
             const bodyOsc = trackNode(audioCtx.createOscillator());
             const bodyGain = trackNode(audioCtx.createGain());
             bodyOsc.type = "sine";
@@ -1055,7 +1234,6 @@
             bodyOsc.stop(t + 0.04);
           }
 
-          // 트레몰로 1초 끝지점 깔끔한 마무리 타격
           const endTime = now + tremoloDuration - 0.02;
           const finishNoise = trackNode(audioCtx.createBufferSource());
           finishNoise.buffer = buf;
@@ -1083,7 +1261,6 @@
 
           const now = audioCtx.currentTime + 0.02;
 
-          // 브라스 팡파레 멜로디 (C5 - E5 - G5 - C6 - G5 - C6 화음 마무리)
           const melody = [
             { freqs: [523.25], start: 0.0, dur: 0.16, gain: 0.22 },
             { freqs: [659.25], start: 0.16, dur: 0.16, gain: 0.24 },
@@ -1128,7 +1305,6 @@
             }
           }
 
-          // 마지막 화음에 심벌 반짝임 추가
           const buf = getNoiseBuffer(audioCtx);
           const cymbal = trackNode(audioCtx.createBufferSource());
           cymbal.buffer = buf;
@@ -1160,13 +1336,9 @@
       })();
 
       // ---------------------------------------------------------
-      // 텍스트 파일 다중 인코딩 디코딩 & 명단 파싱/검증
+      // 텍스트 다중 인코딩 디코딩 & 명단 파싱/검증
       // ---------------------------------------------------------
-      async function decodeTextFile(file) {
-        const buffer = await file.arrayBuffer();
-        const bytes = new Uint8Array(buffer);
-
-        // BOM 감지
+      function decodeBytes(bytes) {
         if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
           return new TextDecoder("utf-8").decode(bytes.subarray(3));
         }
@@ -1177,7 +1349,6 @@
           return new TextDecoder("utf-16be").decode(bytes.subarray(2));
         }
 
-        // UTF-8 strict 시도 후 실패 시 EUC-KR(CP949 포함) 폴백
         try {
           return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
         } catch (_) {
@@ -1189,13 +1360,17 @@
         }
       }
 
+      async function decodeTextFile(file) {
+        const buffer = await file.arrayBuffer();
+        return decodeBytes(new Uint8Array(buffer));
+      }
+
       function parseAndValidateList(rawText) {
         const cleaned = rawText
           .split(/\r\n|\n|\r/)
           .map((line) => line.replace(/^\uFEFF/, "").trim())
           .filter((line) => line.length > 0);
 
-        // 중복 카운트 (원래 등장 순서 유지)
         const counts = new Map();
         for (const item of cleaned) {
           counts.set(item, (counts.get(item) || 0) + 1);
@@ -1241,7 +1416,7 @@
       }
 
       // ---------------------------------------------------------
-      // 토너먼트 유틸리티
+      // 토너먼트 및 화면 유틸리티
       // ---------------------------------------------------------
       function shuffleArray(list) {
         const copy = list.slice();
@@ -1279,6 +1454,15 @@
         }
       }
 
+      function setGuideOpen(open, shouldAnnounce = false) {
+        isGuideOpen = open;
+        toggleGuideBtn.setAttribute("aria-expanded", String(open));
+        guideBox.classList.toggle("hidden", !open);
+        if (shouldAnnounce) {
+          announce(open ? "사용 방법 및 앱 소개 열림." : "사용 방법 및 앱 소개 닫힘.");
+        }
+      }
+
       function showScreen(screenEl) {
         setupScreen.classList.add("hidden");
         matchScreen.classList.add("hidden");
@@ -1297,6 +1481,150 @@
         errorBox.classList.add("hidden");
         errorBox.textContent = "";
         readyBox.classList.add("hidden");
+      }
+
+      // ---------------------------------------------------------
+      // 3가지 모드 전환 (게임 선택 / 직접 입력하기 / 텍스트 첨부하기)
+      // ---------------------------------------------------------
+      function setGameMode(mode) {
+        currentMode = mode;
+
+        modeRadios.forEach((radio) => {
+          const isSelected = radio.value === mode;
+          radio.checked = isSelected;
+          if (radio.parentElement) {
+            radio.parentElement.classList.toggle("is-selected", isSelected);
+          }
+        });
+
+        presetSection.classList.toggle("hidden", mode !== "preset");
+        manualSection.classList.toggle("hidden", mode !== "manual");
+        fileSection.classList.toggle("hidden", mode !== "file");
+
+        errorBox.classList.add("hidden");
+        errorBox.textContent = "";
+
+        if (mode === "manual" && isCandidateListOpen) {
+          renderManualCandidateList();
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 게임 선택(프리셋 리스트) 관리
+      // ---------------------------------------------------------
+      function formatPresetButtonLabel(game) {
+        const title = String(game.title || "").trim();
+        const count = Number(game.count);
+        if (!count || /\d+\s*강|결승|준결승/.test(title)) {
+          return title;
+        }
+        return `${title} (${count}강)`;
+      }
+
+      function renderPresetGameList() {
+        presetList.textContent = "";
+
+        if (!presetGames.length) {
+          presetList.classList.add("hidden");
+          presetStatus.textContent = "등록된 게임이 아직 없습니다.";
+          presetStatus.classList.remove("hidden");
+          return;
+        }
+
+        presetStatus.classList.add("hidden");
+        presetList.classList.remove("hidden");
+
+        presetGames.forEach((game) => {
+          const li = document.createElement("li");
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-btn";
+          btn.dataset.file = game.file;
+
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = formatPresetButtonLabel(game);
+
+          const arrowSpan = document.createElement("span");
+          arrowSpan.className = "preset-arrow";
+          arrowSpan.setAttribute("aria-hidden", "true");
+          arrowSpan.textContent = "▶";
+
+          btn.appendChild(labelSpan);
+          btn.appendChild(arrowSpan);
+          btn.addEventListener("click", () => startPresetGame(game, btn));
+
+          li.appendChild(btn);
+          presetList.appendChild(li);
+        });
+      }
+
+      async function loadPresetGameList() {
+        if (window.location.protocol === "file:") {
+          presetGames = FALLBACK_PRESET_GAMES.slice();
+          renderPresetGameList();
+          return;
+        }
+
+        try {
+          const response = await fetch("./games/list.json", { cache: "no-cache" });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          if (!Array.isArray(data)) {
+            throw new Error("Invalid game list format");
+          }
+          presetGames = data.filter((item) => item && item.title && item.file);
+          renderPresetGameList();
+        } catch (_) {
+          presetGames = [];
+          presetList.classList.add("hidden");
+          presetStatus.textContent = "게임 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
+          presetStatus.classList.remove("hidden");
+        }
+      }
+
+      async function startPresetGame(game, triggerBtn) {
+        if (isLoadingPreset) return;
+        isLoadingPreset = true;
+        if (triggerBtn) triggerBtn.disabled = true;
+
+        soundEngine.ensureContext();
+        clearAlerts();
+
+        try {
+          let items = null;
+
+          if (window.location.protocol === "file:" && Array.isArray(game.items)) {
+            items = game.items.slice();
+          } else {
+            const url = `./games/${encodeURIComponent(game.file)}`;
+            const response = await fetch(url, { cache: "no-cache" });
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+            const buffer = await response.arrayBuffer();
+            const text = decodeBytes(new Uint8Array(buffer));
+            const result = parseAndValidateList(text);
+            if (!result.ok) {
+              showError(`${game.title} 파일에 오류가 있습니다. ${result.error}`);
+              return;
+            }
+            items = result.items;
+          }
+
+          loadedItems = items;
+          loadedFileName = game.title;
+          loadedSource = "preset";
+          lastPresetFile = game.file;
+          startTournament();
+        } catch (_) {
+          showError(`${game.title} 게임을 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.`);
+        } finally {
+          isLoadingPreset = false;
+          if (triggerBtn) triggerBtn.disabled = false;
+        }
       }
 
       // ---------------------------------------------------------
@@ -1360,24 +1688,6 @@
           if (shouldAnnounce) {
             announce("후보 목록 닫힘.");
           }
-        }
-      }
-
-      function setManualSectionOpen(open, focusInput = false) {
-        isManualOpen = open;
-        toggleManualBtn.setAttribute("aria-expanded", String(open));
-
-        if (open) {
-          clearAlerts();
-          manualSection.classList.remove("hidden");
-          if (isCandidateListOpen) {
-            renderManualCandidateList();
-          }
-          if (focusInput) {
-            manualInput.focus();
-          }
-        } else {
-          manualSection.classList.add("hidden");
         }
       }
 
@@ -1471,14 +1781,13 @@
           const text = await decodeTextFile(file);
           const result = parseAndValidateList(text);
 
-          // 같은 파일을 수정 후 다시 첨부할 수 있도록 input 초기화
           fileInput.value = "";
 
           if (!result.ok) {
             loadedItems = [];
             loadedFileName = "";
             loadedSource = "";
-            setManualSectionOpen(false);
+            setGameMode("file");
             showError(result.error);
             return;
           }
@@ -1487,7 +1796,7 @@
           loadedFileName = file.name;
           loadedSource = "file";
 
-          setManualSectionOpen(false);
+          setGameMode("file");
           errorBox.classList.add("hidden");
           errorBox.textContent = "";
 
@@ -1503,7 +1812,7 @@
           loadedItems = [];
           loadedFileName = "";
           loadedSource = "";
-          setManualSectionOpen(false);
+          setGameMode("file");
           showError("텍스트 파일을 읽는 중 오류가 발생했습니다. 파일 형식을 확인한 뒤 다시 첨부해주세요.");
         }
       }
@@ -1517,6 +1826,7 @@
           return;
         }
 
+        setGuideOpen(false, false);
         soundEngine.ensureContext();
         currentRoundItems = shuffleArray(loadedItems);
         nextRoundWinners = [];
@@ -1567,16 +1877,12 @@
         choiceBtnA.setAttribute("aria-label", itemA);
         choiceBtnB.setAttribute("aria-label", itemB);
 
-        // 등장 애니메이션 재적용
         arena.classList.remove("match-enter");
         void arena.offsetWidth;
         arena.classList.add("match-enter");
 
-        // 등장 효과음 + 1초 드럼 트레몰로 재생 (재생 중 선택 가능)
         soundEngine.playMatchIntroWithTremolo();
 
-        // 후보 갱신 및 트레몰로 재생 시 항상 매치 헤딩으로 초점 이동
-        // (이미 matchHeading에 DOM 초점이 있는 경우에도 스크린리더가 헤딩으로 초점을 다시 가져오도록 재지정)
         clearFocusTimer();
         if (document.activeElement === matchHeading) {
           focusReset.focus({ preventScroll: true });
@@ -1605,13 +1911,11 @@
           return;
         }
 
-        // 라운드 종료
         if (nextRoundWinners.length === 1) {
           finishTournament(nextRoundWinners[0]);
           return;
         }
 
-        // 다음 라운드 진출
         currentRoundItems = nextRoundWinners;
         nextRoundWinners = [];
         currentMatchIndex = 0;
@@ -1628,32 +1932,59 @@
         resultMessage.focus();
       }
 
-      function returnToSetup(focusTarget = setupHeading) {
+      function returnToSetupBySource(previousSource) {
         isPlaying = false;
         clearFocusTimer();
         soundEngine.stopAll();
+        loadedItems = [];
+        loadedFileName = "";
+        loadedSource = "";
+        clearAlerts();
         showScreen(setupScreen);
-        if (loadedSource === "file" && loadedItems.length > 0) {
-          readyBox.classList.remove("hidden");
+
+        if (previousSource === "manual") {
+          setGameMode("manual");
+          manualInput.focus();
+        } else if (previousSource === "file") {
+          setGameMode("file");
+          pickFileBtn.focus();
         } else {
-          clearAlerts();
-        }
-        if (focusTarget && typeof focusTarget.focus === "function") {
-          focusTarget.focus();
+          setGameMode("preset");
+          const buttons = presetList.querySelectorAll(".preset-btn");
+          let targetBtn = null;
+          if (lastPresetFile) {
+            for (const btn of buttons) {
+              if (btn.dataset.file === lastPresetFile) {
+                targetBtn = btn;
+                break;
+              }
+            }
+          }
+          if (!targetBtn && buttons.length > 0) {
+            targetBtn = buttons[0];
+          }
+          (targetBtn || modePreset).focus();
         }
       }
 
       // ---------------------------------------------------------
       // 이벤트 연결
       // ---------------------------------------------------------
+      toggleGuideBtn.addEventListener("click", () => {
+        setGuideOpen(!isGuideOpen, true);
+      });
+
+      modeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            setGameMode(radio.value);
+          }
+        });
+      });
+
       pickFileBtn.addEventListener("click", () => {
         soundEngine.ensureContext();
         fileInput.click();
-      });
-
-      toggleManualBtn.addEventListener("click", () => {
-        soundEngine.ensureContext();
-        setManualSectionOpen(!isManualOpen, !isManualOpen);
       });
 
       manualInput.addEventListener("compositionstart", () => {
@@ -1715,17 +2046,7 @@
       choiceBtnB.addEventListener("click", () => selectWinner(1));
 
       abortBtn.addEventListener("click", () => {
-        const wasManual = loadedSource === "manual";
-        loadedItems = [];
-        loadedFileName = "";
-        loadedSource = "";
-        clearAlerts();
-        if (wasManual) {
-          setManualSectionOpen(true, false);
-          returnToSetup(manualInput);
-        } else {
-          returnToSetup(pickFileBtn);
-        }
+        returnToSetupBySource(loadedSource);
       });
 
       replayBtn.addEventListener("click", () => {
@@ -1733,17 +2054,7 @@
       });
 
       newFileBtn.addEventListener("click", () => {
-        const wasManual = loadedSource === "manual";
-        loadedItems = [];
-        loadedFileName = "";
-        loadedSource = "";
-        clearAlerts();
-        if (wasManual) {
-          setManualSectionOpen(true, false);
-          returnToSetup(manualInput);
-        } else {
-          returnToSetup(pickFileBtn);
-        }
+        returnToSetupBySource(loadedSource);
       });
 
       // 숫자 키 및 키패드 숫자 키 1, 2 빠른 선택 지원
@@ -1773,6 +2084,10 @@
         muteBtn.textContent = isMuted ? "효과음 꺼짐" : "효과음 켜짐";
         announce(isMuted ? "효과음이 꺼졌습니다." : "효과음이 켜졌습니다.");
       });
+
+      // 초기화
+      setGameMode("preset");
+      loadPresetGameList();
     })();
   </script>
 </body>

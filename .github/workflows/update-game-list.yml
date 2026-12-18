@@ -1,0 +1,100 @@
+name: Update Game List
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "games/*.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate games/list.json
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import subprocess
+
+          ALLOWED_COUNTS = {2, 4, 8, 16, 32, 64, 128}
+          games_dir = pathlib.Path("games")
+          games_dir.mkdir(exist_ok=True)
+
+          def decode_bytes(raw: bytes) -> str:
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  return raw[3:].decode("utf-8")
+              if raw.startswith(b"\xff\xfe"):
+                  return raw[2:].decode("utf-16-le")
+              if raw.startswith(b"\xfe\xff"):
+                  return raw[2:].decode("utf-16-be")
+              try:
+                  return raw.decode("utf-8")
+              except UnicodeDecodeError:
+                  try:
+                      return raw.decode("cp949")
+                  except UnicodeDecodeError:
+                      return raw.decode("utf-8", errors="replace")
+
+          def get_commit_timestamp(path: pathlib.Path) -> int:
+              try:
+                  out = subprocess.check_output(
+                      ["git", "log", "-1", "--format=%ct", "--", str(path)],
+                      text=True,
+                  ).strip()
+                  return int(out) if out else 0
+              except Exception:
+                  return 0
+
+          entries = []
+          for txt_file in sorted(games_dir.glob("*.txt"), key=lambda p: p.name):
+              text = decode_bytes(txt_file.read_bytes())
+              items = [line.lstrip("\ufeff").strip() for line in text.splitlines() if line.lstrip("\ufeff").strip()]
+              if len(items) not in ALLOWED_COUNTS:
+                  print(f"Skipping {txt_file.name}: invalid count {len(items)}")
+                  continue
+              if len(set(items)) != len(items):
+                  print(f"Skipping {txt_file.name}: duplicate entries found")
+                  continue
+              entries.append({
+                  "title": txt_file.stem,
+                  "file": txt_file.name,
+                  "count": len(items),
+                  "_ts": get_commit_timestamp(txt_file),
+              })
+
+          entries.sort(key=lambda item: (-item["_ts"], item["title"]))
+          output = [
+              {"title": item["title"], "file": item["file"], "count": item["count"]}
+              for item in entries
+          ]
+
+          list_path = games_dir / "list.json"
+          list_path.write_text(
+              json.dumps(output, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Generated {list_path} with {len(output)} games.")
+          PY
+
+      - name: Commit updated list.json
+        run: |
+          if git diff --quiet games/list.json; then
+            echo "No changes to games/list.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/list.json
+          git commit -m "Auto-update games/list.json [skip ci]"
+          git push
