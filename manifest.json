@@ -3,6 +3,7 @@
   "short_name": "My World Cup",
   "description": "나만의 후보 명단과 인기 주제로 즐기는 이상형 월드컵 토너먼트",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",

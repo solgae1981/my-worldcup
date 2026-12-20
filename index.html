@@ -2,9 +2,11 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1120">
+  <meta name="app-version" content="v1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="My World Cup">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>My World Cup</title>
@@ -800,6 +802,13 @@
       }
     }
 
+    @media (display-mode: standalone) {
+      body {
+        min-height: 100vh;
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .match-enter,
       .candidate-btn,
@@ -855,6 +864,10 @@
           <li>경기 조작: 화면 버튼 클릭, Tab과 Enter, 또는 숫자 키나 키패드의 1번, 2번 키로 빠르게 선택할 수 있습니다.</li>
         </ul>
       </div>
+
+      <button id="solgaeAppsBtn" type="button" class="btn-ghost">
+        다른 프로그램들
+      </button>
 
       <button id="muteBtn" type="button" class="btn-ghost" aria-pressed="false">
         효과음 켜짐
@@ -1008,6 +1021,11 @@
           </button>
         </div>
       </div>
+
+      <!-- 4. 다른 프로그램들 (#apps) -->
+      <div id="appsScreen" class="panel hidden">
+        <div id="solgaeAppsContainer" role="presentation"></div>
+      </div>
     </main>
 
     <!-- 스크린리더 보조 안내 영역 -->
@@ -1033,7 +1051,10 @@
       // DOM 요소
       const toggleGuideBtn = document.getElementById("toggleGuideBtn");
       const guideBox = document.getElementById("guideBox");
+      const solgaeAppsBtn = document.getElementById("solgaeAppsBtn");
       const muteBtn = document.getElementById("muteBtn");
+      const appsScreen = document.getElementById("appsScreen");
+      const solgaeAppsContainer = document.getElementById("solgaeAppsContainer");
 
       const setupScreen = document.getElementById("setupScreen");
       const modePreset = document.getElementById("modePreset");
@@ -1495,7 +1516,134 @@
         setupScreen.classList.add("hidden");
         matchScreen.classList.add("hidden");
         resultScreen.classList.add("hidden");
+        if (appsScreen) appsScreen.classList.add("hidden");
         screenEl.classList.remove("hidden");
+      }
+
+      // ---------------------------------------------------------
+      // 다른 프로그램들 (#apps) 소개페이지 연동
+      // ---------------------------------------------------------
+      const SOLGAE_APPS_SCRIPT_URL = "https://solgae1981.github.io/solgae-apps/showcase.js?v=1.3.0";
+      let solgaeAppsScriptPromise = null;
+      let appsReturnScreen = setupScreen;
+      let appsPrevPlaying = false;
+
+      function loadSolgaeAppsScript() {
+        if (window.SolgaeApps && typeof window.SolgaeApps.render === "function") {
+          return Promise.resolve(window.SolgaeApps);
+        }
+        if (solgaeAppsScriptPromise) return solgaeAppsScriptPromise;
+        solgaeAppsScriptPromise = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = SOLGAE_APPS_SCRIPT_URL;
+          script.async = true;
+          script.onload = () => {
+            if (window.SolgaeApps && typeof window.SolgaeApps.render === "function") {
+              resolve(window.SolgaeApps);
+            } else {
+              solgaeAppsScriptPromise = null;
+              reject(new Error("SolgaeApps renderer missing"));
+            }
+          };
+          script.onerror = () => {
+            solgaeAppsScriptPromise = null;
+            reject(new Error("Failed to load showcase.js"));
+          };
+          document.head.appendChild(script);
+        });
+        return solgaeAppsScriptPromise;
+      }
+
+      function updateAppsHash(showApps) {
+        const nextHash = showApps ? "#apps" : "";
+        const curHash = window.location.hash || "";
+        if (curHash === nextHash) return;
+        try {
+          if (nextHash) {
+            history.pushState(null, "", nextHash);
+          } else {
+            history.pushState(null, "", window.location.pathname + window.location.search);
+          }
+        } catch (_err) {
+          if (nextHash) {
+            window.location.hash = nextHash;
+          }
+        }
+      }
+
+      function openAppsScreen({ updateHash = true, moveFocus = true } = {}) {
+        if (!appsScreen || !solgaeAppsContainer) return;
+        if (appsScreen.classList.contains("hidden")) {
+          if (!matchScreen.classList.contains("hidden")) {
+            appsReturnScreen = matchScreen;
+          } else if (!resultScreen.classList.contains("hidden")) {
+            appsReturnScreen = resultScreen;
+          } else {
+            appsReturnScreen = setupScreen;
+          }
+          appsPrevPlaying = isPlaying;
+        }
+        isPlaying = false;
+        if (isGuideOpen) {
+          setGuideOpen(false, false);
+        }
+        showScreen(appsScreen);
+        window.scrollTo({ top: 0 });
+        if (updateHash) updateAppsHash(true);
+
+        loadSolgaeAppsScript()
+          .then((api) =>
+            api.render(solgaeAppsContainer, {
+              appId: "my-worldcup",
+              closeLabel: "닫기",
+              onClose: () => closeAppsScreen({ updateHash: true })
+            })
+          )
+          .then((headingEl) => {
+            if (moveFocus && headingEl && typeof headingEl.focus === "function") {
+              headingEl.focus();
+            }
+          })
+          .catch(() => {
+            solgaeAppsContainer.innerHTML = "";
+            const h2 = document.createElement("h2");
+            h2.tabIndex = -1;
+            h2.textContent = "'솔개의 공방' 소개 페이지";
+            const p = document.createElement("p");
+            p.textContent = "프로그램 목록을 불러오지 못했습니다. 인터넷 연결 상태를 확인한 뒤 다시 시도해 주세요.";
+            const closeBtn = document.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.className = "btn-ghost";
+            closeBtn.textContent = "닫기";
+            closeBtn.addEventListener("click", () => closeAppsScreen({ updateHash: true }));
+            solgaeAppsContainer.appendChild(h2);
+            solgaeAppsContainer.appendChild(p);
+            solgaeAppsContainer.appendChild(closeBtn);
+            if (moveFocus) h2.focus();
+          });
+      }
+
+      function closeAppsScreen({ updateHash = true } = {}) {
+        if (!appsScreen) return;
+        const target = appsReturnScreen || setupScreen;
+        showScreen(target);
+        isPlaying = target === matchScreen && appsPrevPlaying;
+        if (updateHash) updateAppsHash(false);
+        window.scrollTo({ top: 0 });
+        if (solgaeAppsBtn) {
+          solgaeAppsBtn.focus();
+        }
+      }
+
+      function syncAppsRouteFromHash(moveFocus) {
+        const isAppsHash = (window.location.hash || "").trim().toLowerCase() === "#apps";
+        if (isAppsHash) {
+          if (appsScreen && appsScreen.classList.contains("hidden")) {
+            openAppsScreen({ updateHash: false, moveFocus });
+          }
+        } else if (appsScreen && !appsScreen.classList.contains("hidden")) {
+          closeAppsScreen({ updateHash: false });
+        }
       }
 
       function showError(message) {
@@ -2002,6 +2150,12 @@
         setGuideOpen(!isGuideOpen, true);
       });
 
+      if (solgaeAppsBtn) {
+        solgaeAppsBtn.addEventListener("click", () => {
+          openAppsScreen({ updateHash: true, moveFocus: true });
+        });
+      }
+
       modeRadios.forEach((radio) => {
         radio.addEventListener("change", () => {
           if (radio.checked) {
@@ -2085,8 +2239,13 @@
         returnToSetupBySource(loadedSource);
       });
 
-      // 숫자 키 및 키패드 숫자 키 1, 2 빠른 선택 지원
+      // Esc 키로 다른 프로그램들 소개페이지 닫기 및 숫자 키 1, 2 빠른 선택 지원
       document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && appsScreen && !appsScreen.classList.contains("hidden")) {
+          event.preventDefault();
+          closeAppsScreen({ updateHash: true });
+          return;
+        }
         if (!isPlaying) return;
         if (event.repeat) return;
         if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
@@ -2113,9 +2272,13 @@
         announce(isMuted ? "효과음이 꺼졌습니다." : "효과음이 켜졌습니다.");
       });
 
+      window.addEventListener("hashchange", () => syncAppsRouteFromHash(true));
+      window.addEventListener("popstate", () => syncAppsRouteFromHash(true));
+
       // 초기화
       setGameMode("preset");
       loadPresetGameList();
+      syncAppsRouteFromHash(false);
     })();
   </script>
 </body>
