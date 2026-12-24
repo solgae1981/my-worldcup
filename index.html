@@ -200,6 +200,13 @@
       font-size: 0.98rem;
       font-weight: 600;
       line-height: 1.55;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    .update-notice::first-line {
+      color: var(--accent-blue);
+      font-weight: 800;
     }
 
     /* Mode Radio Group */
@@ -877,7 +884,8 @@
     <main>
       <!-- 1. 첫 화면 -->
       <div id="setupScreen" class="panel">
-        <p id="updateNotice" class="update-notice">업데이트 공지사항(26. 12. 24.) 과자 월드컵을 64강으로 확대했습니다(총 19종).</p>
+        <p id="updateNotice" class="update-notice">업데이트 공지사항(26. 12. 24.)
+과자 월드컵을 64강으로 확대했습니다(총 19종).</p>
 
         <div class="mode-group" role="radiogroup" aria-label="게임 방식 선택">
           <label class="mode-option is-selected" for="modePreset">
