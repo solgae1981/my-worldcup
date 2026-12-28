@@ -27,7 +27,7 @@ jobs:
           import pathlib
           import subprocess
 
-          ALLOWED_COUNTS = {2, 4, 8, 16, 32, 64, 128}
+          MIN_CANDIDATE_COUNT = 2
           games_dir = pathlib.Path("games")
           games_dir.mkdir(exist_ok=True)
 
@@ -64,8 +64,8 @@ jobs:
           for txt_file in sorted(games_dir.glob("*.txt"), key=lambda p: p.name):
               text = decode_bytes(txt_file.read_bytes())
               items = [line.lstrip("\ufeff").strip() for line in text.splitlines() if line.lstrip("\ufeff").strip()]
-              if len(items) not in ALLOWED_COUNTS:
-                  print(f"Skipping {txt_file.name}: invalid count {len(items)}")
+              if len(items) < MIN_CANDIDATE_COUNT:
+                  print(f"Skipping {txt_file.name}: too few items ({len(items)})")
                   continue
               if len(set(items)) != len(items):
                   print(f"Skipping {txt_file.name}: duplicate entries found")

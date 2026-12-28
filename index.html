@@ -565,6 +565,81 @@
       border-color: var(--accent-rose);
     }
 
+    /* Round Size Selection Screen */
+    .round-select-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .round-select-heading {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .round-select-heading:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    .round-select-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      word-break: keep-all;
+    }
+
+    .round-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .round-option-btn {
+      min-height: 92px;
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-subtle);
+      font-size: 1.35rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .round-option-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .round-option-btn:active {
+      transform: translateY(0);
+    }
+
+    .round-select-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
     /* Match Screen */
     .match-header {
       text-align: center;
@@ -819,6 +894,7 @@
     @media (prefers-reduced-motion: reduce) {
       .match-enter,
       .candidate-btn,
+      .round-option-btn,
       .btn-primary,
       .preset-btn,
       .progress-fill {
@@ -865,9 +941,9 @@
           My World Cup은 다양한 주제의 이상형 월드컵 토너먼트를 설치 없이 바로 즐길 수 있는 웹앱입니다.
         </p>
         <ul>
-          <li>저장된 게임: 준비된 인기 월드컵 목록에서 원하는 제목을 누르면 바로 게임이 시작됩니다.</li>
-          <li>직접 입력하기: 후보를 직접 하나씩 입력해 나만의 월드컵을 만들어 진행할 수 있습니다. (2, 4, 8, 16, 32, 64, 128개 지원)</li>
-          <li>텍스트 첨부하기: 한 줄에 후보 하나씩 적은 텍스트 파일(.txt)을 첨부해 바로 토너먼트를 시작할 수 있습니다.</li>
+          <li>저장된 게임: 준비된 인기 월드컵 목록에서 원하는 주제를 고른 뒤, 가능한 게임 규모(8강, 16강, 32강, 64강, 128강)를 선택하면 전체 후보 중 무작위로 출전 대진이 구성됩니다.</li>
+          <li>직접 입력하기: 후보를 직접 2개 이상 입력한 뒤, 후보 수에 맞는 규모를 선택해 나만의 월드컵을 진행할 수 있습니다.</li>
+          <li>텍스트 첨부하기: 한 줄에 후보 하나씩 적은 텍스트 파일(.txt)을 첨부하면 후보 수에 맞는 규모를 선택해 무작위 대진으로 시작할 수 있습니다.</li>
           <li>경기 조작: 화면 버튼 클릭, Tab과 Enter, 또는 숫자 키나 키패드의 1번, 2번 키로 빠르게 선택할 수 있습니다.</li>
         </ul>
       </div>
@@ -884,8 +960,10 @@
     <main>
       <!-- 1. 첫 화면 -->
       <div id="setupScreen" class="panel">
-        <p id="updateNotice" class="update-notice">업데이트 공지사항(26. 12. 28.)
-추억의 애니메이션, 로또 1등 당첨되면 하고 싶은 일, 나를 사로잡는 커피, 애주가를 위한 술 월드컵 4종 추가(총 26종).</p>
+        <p id="updateNotice" class="update-notice">업데이트 공지사항(26. 12. 29.)
+게임 선택 시 출전 후보의 숫자를 선택할 수 있도록 변경함.
+(출전 후보, 대진표는 무작위로 정해짐)
+이후 신규 게임 추가 및 기존 게임 후보 추가도 지속적으로 진행 예정.</p>
 
         <div class="mode-group" role="radiogroup" aria-label="게임 방식 선택">
           <label class="mode-option is-selected" for="modePreset">
@@ -958,7 +1036,7 @@
           <div id="dropzone" class="dropzone">
             <p class="dropzone-hint">한 줄에 하나씩 후보가 적힌 텍스트 파일(.txt)을 끌어다 놓거나 아래 버튼으로 첨부하세요.</p>
             <p class="allowed-counts">
-              지원 명단 개수: 2개, 4개, 8개, 16개, 32개, 64개, 128개 (중복 항목 불가)
+              지원 명단: 중복 없이 2개 이상 (첨부 후 가능한 규모를 선택해 무작위 대진으로 시작)
             </p>
             <input id="fileInput" type="file" accept=".txt,text/plain" class="hidden" tabindex="-1" aria-hidden="true">
             <button id="pickFileBtn" type="button" class="btn-primary">
@@ -972,12 +1050,27 @@
               <p id="readyMeta" class="ready-meta"></p>
             </div>
             <button id="startGameBtn" type="button" class="btn-primary">
-              월드컵 시작
+              게임 규모 선택하기
             </button>
           </div>
         </div>
 
         <div id="errorBox" class="alert-box alert-error hidden" role="alert" aria-live="assertive" tabindex="-1"></div>
+      </div>
+
+      <!-- 1.5. 게임 규모 선택 화면 -->
+      <div id="roundSelectScreen" class="panel hidden">
+        <div class="round-select-header">
+          <h2 id="roundSelectHeading" class="round-select-heading" tabindex="-1"></h2>
+          <p id="roundSelectDesc" class="round-select-desc"></p>
+        </div>
+
+        <div id="roundOptions" class="round-options" role="group" aria-label="게임 규모 선택"></div>
+
+        <div class="round-select-footer">
+          <span>안내: 선택한 규모만큼 전체 후보에서 무작위로 뽑아 대진표를 구성합니다.</span>
+          <button id="roundBackBtn" type="button" class="btn-ghost">처음 화면으로 돌아가기</button>
+        </div>
       </div>
 
       <!-- 2. 토너먼트 진행 화면 -->
@@ -1022,10 +1115,10 @@
 
         <div class="result-actions">
           <button id="replayBtn" type="button" class="btn-primary">
-            같은 명단으로 다시 하기
+            같은 주제로 게임 다시 하기
           </button>
           <button id="newFileBtn" type="button" class="btn-secondary">
-            다른 게임 하기
+            첫 화면으로 돌아가기
           </button>
         </div>
       </div>
@@ -1044,15 +1137,162 @@
     (() => {
       "use strict";
 
-      const ALLOWED_COUNTS = new Set([2, 4, 8, 16, 32, 64, 128]);
+      const MIN_CANDIDATE_COUNT = 2;
+      const MAX_MANUAL_CANDIDATES = 500;
+      const STANDARD_ROUND_SIZES = [8, 16, 32, 64, 128];
+      const SMALL_ROUND_SIZES = [2, 4];
 
       // 로컬 file:// 직접 실행 시 외부 fetch 제한 대비 기본 폴백 게임 (최신 추가순)
       const FALLBACK_PRESET_GAMES = [
         {
-          title: "나를 사로잡는 커피 월드컵 16강",
-          file: "나를 사로잡는 커피 월드컵 16강.txt",
+          title: "역대 인기 애니메이션 월드컵",
+          file: "역대 인기 애니메이션 월드컵.txt",
+          count: 136,
+          addedAt: 1798476000,
+          items: [
+            "아기공룡 둘리 (한국, 1987년)",
+            "떠돌이 까치 (한국, 1987년)",
+            "달려라 하니 (한국, 1988년)",
+            "머털도사 (한국, 1989년)",
+            "2020년 우주의 원더키디 (한국, 1989년)",
+            "날아라 슈퍼보드 (한국, 1990년)",
+            "영심이 (한국, 1990년)",
+            "배추도사 무도사의 옛날 옛적에 (한국, 1990년)",
+            "은비 까비의 옛날 옛적에 (한국, 1991년)",
+            "꼬비꼬비 (한국, 1995년)",
+            "두치와 뿌꾸 (한국, 1996년)",
+            "검정고무신 (한국, 2000년)",
+            "올림포스 가디언 (한국, 2002년)",
+            "뽀롱뽀롱 뽀로로 (한국, 2003년)",
+            "장금이의 꿈 (한국, 2005년)",
+            "꼬마버스 타요 (한국, 2010년)",
+            "변신자동차 또봇 (한국, 2010년)",
+            "안녕 자두야 (한국, 2011년)",
+            "라바 (한국, 2011년)",
+            "신비아파트 (한국, 2016년)",
+            "캐치 티니핑 (한국, 2020년)",
+            "톰과 제리 (미국, 1940년)",
+            "닌자 거북이 (미국, 1987년)",
+            "심슨 가족 (미국, 1989년)",
+            "덱스터의 실험실 (미국, 1996년)",
+            "사우스 파크 (미국, 1997년)",
+            "파워퍼프걸 (미국, 1998년)",
+            "네모바지 스폰지밥 (미국, 1999년)",
+            "겁쟁이 강아지 커리지 (미국, 1999년)",
+            "티미의 못말리는 수호천사 (미국, 2001년)",
+            "아바타 아앙의 전설 (미국, 2005년)",
+            "피니와 퍼브 (미국, 2007년)",
+            "핀과 제이크의 어드벤처 타임 (미국, 2010년)",
+            "그래비티 폴즈 (미국, 2012년)",
+            "릭 앤 모티 (미국, 2013년)",
+            "위 베어 베어스 (미국, 2015년)",
+            "드래곤볼 (일본, 1986년)",
+            "슬램덩크 (일본, 1993년)",
+            "원피스 (일본, 1999년)",
+            "나루토 (일본, 2002년)",
+            "블리치 (일본, 2004년)",
+            "헌터 헌터 (일본, 1999년)",
+            "짱구는 못말려 (일본, 1992년)",
+            "도라에몽 (일본, 1973년)",
+            "명탐정 코난 (일본, 1996년)",
+            "포켓몬스터 (일본, 1997년)",
+            "디지몬 어드벤처 (일본, 1999년)",
+            "귀멸의 칼날 (일본, 2019년)",
+            "진격의 거인 (일본, 2013년)",
+            "주술회전 (일본, 2020년)",
+            "하이큐 (일본, 2014년)",
+            "강철의 연금술사 (일본, 2003년)",
+            "데스노트 (일본, 2006년)",
+            "이누야샤 (일본, 2000년)",
+            "은혼 (일본, 2006년)",
+            "신세기 에반게리온 (일본, 1995년)",
+            "달의 요정 세일러문 (일본, 1992년)",
+            "카드캡터 체리 (일본, 1998년)",
+            "개구리 중사 케로로 (일본, 2004년)",
+            "아따맘마 (일본, 2002년)",
+            "달빛천사 (일본, 2002년)",
+            "꼬마마법사 레미 (일본, 1999년)",
+            "유희왕 (일본, 1998년)",
+            "나의 히어로 아카데미아 (일본, 2016년)",
+            "원펀맨 (일본, 2015년)",
+            "스파이 패밀리 (일본, 2022년)",
+            "체인소 맨 (일본, 2022년)",
+            "최애의 아이 (일본, 2023년)",
+            "장송의 프리렌 (일본, 2023년)",
+            "약사의 혼잣말 (일본, 2023년)",
+            "피구왕 통키 (일본, 1991년)",
+            "슈퍼 그랑죠 (일본, 1989년)",
+            "천사소녀 네티 (일본, 1995년)",
+            "웨딩피치 (일본, 1995년)",
+            "요리왕 비룡 (일본, 1997년)",
+            "소년탐정 김전일 (일본, 1997년)",
+            "보노보노 (일본, 1995년)",
+            "은하철도 999 (일본, 1978년)",
+            "미래소년 코난 (일본, 1978년)",
+            "빨강머리 앤 (일본, 1979년)",
+            "들장미 소녀 캔디 (일본, 1976년)",
+            "기동전사 건담 (일본, 1979년)",
+            "베르사이유의 장미 (일본, 1979년)",
+            "카우보이 비밥 (일본, 1998년)",
+            "마법소녀 리나 (일본, 1995년)",
+            "학교괴담 (일본, 2000년)",
+            "방가방가 햄토리 (일본, 2000년)",
+            "탑블레이드 (일본, 2001년)",
+            "아즈망가 대왕 (일본, 2002년)",
+            "더 파이팅 (일본, 2000년)",
+            "가정교사 히트맨 리본 (일본, 2006년)",
+            "코드 기아스 (일본, 2006년)",
+            "너에게 닿기를 (일본, 2009년)",
+            "슈가슈가룬 (일본, 2005년)",
+            "캐릭캐릭 체인지 (일본, 2007년)",
+            "소드 아트 온라인 (일본, 2012년)",
+            "도쿄 구울 (일본, 2014년)",
+            "슈타인즈 게이트 (일본, 2011년)",
+            "암살교실 (일본, 2015년)",
+            "바이올렛 에버가든 (일본, 2018년)",
+            "플랜더스의 개 (일본, 1975년)",
+            "우주소년 아톰 (일본, 1963년)",
+            "알프스 소녀 하이디 (일본, 1974년)",
+            "축구왕 슛돌이 (일본, 1991년)",
+            "신비한 바다의 나디아 (일본, 1990년)",
+            "사이버 포뮬러 (일본, 1991년)",
+            "빨간망토 차차 (일본, 1994년)",
+            "꾸러기 수비대 (일본, 1995년)",
+            "전설의 용사 다간 (일본, 1992년)",
+            "지구용사 선가드 (일본, 1991년)",
+            "사자왕 가오가이가 (일본, 1997년)",
+            "후르츠 바스켓 (일본, 2001년)",
+            "다다다 (일본, 2000년)",
+            "테니스의 왕자 (일본, 2001년)",
+            "고스트 바둑왕 (일본, 2001년)",
+            "샤먼킹 (일본, 2001년)",
+            "금색의 갓슈벨 (일본, 2003년)",
+            "쾌걸 근육맨 2세 (일본, 2002년)",
+            "괴짜가족 (일본, 1998년)",
+            "란마 2분의 1 (일본, 1989년)",
+            "쿠로코의 농구 (일본, 2012년)",
+            "블루 록 (일본, 2022년)",
+            "페어리 테일 (일본, 2009년)",
+            "천원돌파 그렌라간 (일본, 2007년)",
+            "스즈미야 하루히의 우울 (일본, 2006년)",
+            "케이온 (일본, 2009년)",
+            "토라도라 (일본, 2008년)",
+            "4월은 너의 거짓말 (일본, 2014년)",
+            "모브 사이코 100 (일본, 2016년)",
+            "카구야 님은 고백하고 싶어 (일본, 2019년)",
+            "봇치 더 록 (일본, 2022년)",
+            "마법소녀 마도카 마기카 (일본, 2011년)",
+            "오란고교 호스트부 (일본, 2006년)",
+            "유유백서 (일본, 1992년)",
+            "전생했더니 슬라임이었던 건에 대하여 (일본, 2018년)",
+            "단다단 (일본, 2024년)"
+          ]
+        },
+        {
+          title: "나를 사로잡는 커피 월드컵",
+          file: "나를 사로잡는 커피 월드컵.txt",
           count: 16,
-          addedAt: 1798442400,
+          addedAt: 1798442495,
           items: [
             "아이스 아메리카노", "따뜻한 아메리카노", "카페라떼", "바닐라라떼",
             "카라멜 마키아토", "카페모카", "카푸치노", "콜드브루",
@@ -1061,10 +1301,10 @@
           ]
         },
         {
-          title: "로또 1등 당첨되면 하고 싶은 일 월드컵 16강",
-          file: "로또 1등 당첨되면 하고 싶은 일 월드컵 16강.txt",
+          title: "로또 1등 당첨되면 하고 싶은 일 월드컵",
+          file: "로또 1등 당첨되면 하고 싶은 일 월드컵.txt",
           count: 16,
-          addedAt: 1798442400,
+          addedAt: 1798442495,
           items: [
             "대출과 빚부터 전부 갚고 홀가분하게 새 출발하기",
             "내 이름으로 된 번듯한 내 집 마련하기",
@@ -1085,10 +1325,10 @@
           ]
         },
         {
-          title: "애주가를 위한 술 월드컵 32강",
-          file: "애주가를 위한 술 월드컵 32강.txt",
+          title: "애주가를 위한 술 월드컵",
+          file: "애주가를 위한 술 월드컵.txt",
           count: 32,
-          addedAt: 1798442400,
+          addedAt: 1798442495,
           items: [
             "일반 소주", "증류식 소주", "과일소주", "소맥",
             "생맥주", "라거 맥주", "밀맥주", "수제 에일 맥주",
@@ -1101,34 +1341,10 @@
           ]
         },
         {
-          title: "추억의 애니메이션 월드컵 64강",
-          file: "추억의 애니메이션 월드컵 64강.txt",
-          count: 64,
-          addedAt: 1798442400,
-          items: [
-            "날아라 슈퍼보드", "영심이", "배추도사 무도사의 옛날 옛적에", "은비 까비의 옛날 옛적에",
-            "꼬비꼬비", "두치와 뿌꾸", "검정고무신", "올림포스 가디언",
-            "슈퍼 그랑죠", "피구왕 통키", "축구왕 슛돌이", "신비한 바다의 나디아",
-            "베르사이유의 장미", "쾌걸 조로", "시간탐험대", "드래곤볼",
-            "슬램덩크", "달의 요정 세일러문", "꾸러기 수비대", "웨딩피치",
-            "천사소녀 네티", "빨간망토 차차", "마법소녀 리나", "마법기사 레이어스",
-            "전설의 용사 다간", "지구용사 선가드", "황금로봇 골드런", "사자왕 가오가이가",
-            "요리왕 비룡", "보노보노", "소년탐정 김전일", "카우보이 비밥",
-            "포켓몬스터", "카드캡터 체리", "짱구는 못말려", "디지몬 어드벤처",
-            "명탐정 코난", "꼬마마법사 레미", "도라에몽", "탑블레이드",
-            "방가방가 햄토리", "학교괴담", "다다다", "네모바지 스폰지밥",
-            "파워퍼프걸", "이누야샤", "후르츠 바스켓", "샤먼킹",
-            "원피스", "유희왕", "쾌걸 근육맨 2세", "달빛천사",
-            "아따맘마", "테니스의 왕자", "고스트 바둑왕", "나루토",
-            "개구리 중사 케로로", "강철의 연금술사", "금색의 갓슈벨", "블리치",
-            "슈가슈가룬", "신비한 별의 쌍둥이 공주", "데스노트", "캐릭캐릭 체인지"
-          ]
-        },
-        {
-          title: "한국 트로트 가수 월드컵 32강",
-          file: "한국 트로트 가수 월드컵 32강.txt",
+          title: "한국 트로트 가수 월드컵",
+          file: "한국 트로트 가수 월드컵.txt",
           count: 32,
-          addedAt: 1798084017,
+          addedAt: 1798084050,
           items: [
             "나훈아", "남진", "이미자", "주현미",
             "심수봉", "현철", "설운도", "태진아",
@@ -1141,10 +1357,10 @@
           ]
         },
         {
-          title: "2000년대 2010년대 국내 그룹 가수 월드컵 64강",
-          file: "2000년대 2010년대 국내 그룹 가수 월드컵 64강.txt",
+          title: "2000년대 2010년대 국내 그룹 가수 월드컵",
+          file: "2000년대 2010년대 국내 그룹 가수 월드컵.txt",
           count: 64,
-          addedAt: 1798083480,
+          addedAt: 1798083527,
           items: [
             "에스지워너비 (SG워너비)", "브라운아이즈", "브라운아이드소울", "바이브",
             "플라이 투 더 스카이", "빅마마", "씨야", "다비치",
@@ -1165,10 +1381,10 @@
           ]
         },
         {
-          title: "2000년대 2010년대 국내 솔로 가수 월드컵 64강",
-          file: "2000년대 2010년대 국내 솔로 가수 월드컵 64강.txt",
+          title: "2000년대 2010년대 국내 솔로 가수 월드컵",
+          file: "2000년대 2010년대 국내 솔로 가수 월드컵.txt",
           count: 64,
-          addedAt: 1798083480,
+          addedAt: 1798083527,
           items: [
             "박효신", "김범수", "성시경", "비",
             "싸이", "세븐", "휘성", "김종국",
@@ -1189,10 +1405,10 @@
           ]
         },
         {
-          title: "과자 월드컵 64강",
-          file: "과자 월드컵 64강.txt",
+          title: "최애 과자 월드컵",
+          file: "최애 과자 월드컵.txt",
           count: 64,
-          addedAt: 1798082100,
+          addedAt: 1798082156,
           items: [
             "새우깡", "허니버터칩", "포카칩", "홈런볼",
             "눈을감자", "썬칩", "참쌀선과", "빈츠",
@@ -1213,10 +1429,10 @@
           ]
         },
         {
-          title: "8090 국내 그룹 가수 월드컵 32강",
-          file: "8090 국내 그룹 가수 월드컵 32강.txt",
+          title: "8090 국내 그룹 가수 월드컵",
+          file: "8090 국내 그룹 가수 월드컵.txt",
           count: 32,
-          addedAt: 1797998100,
+          addedAt: 1797998221,
           items: [
             "들국화", "송골매", "소방차", "부활",
             "산울림", "해바라기", "동물원", "이치현과 벗님들",
@@ -1229,10 +1445,10 @@
           ]
         },
         {
-          title: "8090 국내 솔로 가수 월드컵 64강",
-          file: "8090 국내 솔로 가수 월드컵 64강.txt",
+          title: "8090 국내 솔로 가수 월드컵",
+          file: "8090 국내 솔로 가수 월드컵.txt",
           count: 64,
-          addedAt: 1797998100,
+          addedAt: 1797998221,
           items: [
             "조용필", "이문세", "변진섭", "김현식",
             "전영록", "이승철", "박남정", "구창모",
@@ -1253,10 +1469,10 @@
           ]
         },
         {
-          title: "가고 싶은 해외 여행지 월드컵 16강",
-          file: "가고 싶은 해외 여행지 월드컵 16강.txt",
+          title: "가고 싶은 해외 여행지 월드컵",
+          file: "가고 싶은 해외 여행지 월드컵.txt",
           count: 16,
-          addedAt: 1797912023,
+          addedAt: 1797912314,
           items: [
             "일본", "베트남", "중국", "태국",
             "미국", "필리핀", "대만", "인도네시아",
@@ -1265,10 +1481,10 @@
           ]
         },
         {
-          title: "배우 월드컵 32강",
-          file: "배우 월드컵 32강.txt",
+          title: "배우 월드컵",
+          file: "배우 월드컵.txt",
           count: 32,
-          addedAt: 1797912023,
+          addedAt: 1797912314,
           items: [
             "송강호", "황정민", "최민식", "이병헌",
             "마동석", "하정우", "정우성", "공유",
@@ -1281,10 +1497,10 @@
           ]
         },
         {
-          title: "세계 대표 음식 월드컵 16강",
-          file: "세계 대표 음식 월드컵 16강.txt",
+          title: "세계 대표 음식 월드컵",
+          file: "세계 대표 음식 월드컵.txt",
           count: 16,
-          addedAt: 1797912023,
+          addedAt: 1797912314,
           items: [
             "비빔밥", "초밥", "라멘", "피자",
             "파스타", "스테이크", "햄버거", "타코",
@@ -1293,10 +1509,10 @@
           ]
         },
         {
-          title: "아이스크림 월드컵 32강",
-          file: "아이스크림 월드컵 32강.txt",
+          title: "아이스크림 월드컵",
+          file: "아이스크림 월드컵.txt",
           count: 32,
-          addedAt: 1797912023,
+          addedAt: 1797912314,
           items: [
             "월드콘", "부라보콘", "구구콘", "설레임",
             "메로나", "돼지바", "스크류바", "수박바",
@@ -1309,10 +1525,10 @@
           ]
         },
         {
-          title: "인기 치킨 월드컵 32강",
-          file: "인기 치킨 월드컵 32강.txt",
+          title: "인기 치킨 월드컵",
+          file: "인기 치킨 월드컵.txt",
           count: 32,
-          addedAt: 1797912023,
+          addedAt: 1797912314,
           items: [
             "교촌 허니콤보", "교촌 레드콤보", "교촌 오리지날 간장치킨", "BHC 뿌링클",
             "BHC 맛초킹", "BHC 골드킹", "BHC 핫후라이드", "BBQ 황금올리브치킨",
@@ -1325,10 +1541,10 @@
           ]
         },
         {
-          title: "인생 영화 월드컵 32강",
-          file: "인생 영화 월드컵 32강.txt",
+          title: "인생 영화 월드컵",
+          file: "인생 영화 월드컵.txt",
           count: 32,
-          addedAt: 1797912023,
+          addedAt: 1797912314,
           items: [
             "인터스텔라", "다크 나이트", "인셉션", "쇼생크 탈출",
             "타이타닉", "포레스트 검프", "트루먼 쇼", "어바웃 타임",
@@ -1341,10 +1557,10 @@
           ]
         },
         {
-          title: "호불호 음식 월드컵 16강",
-          file: "호불호 음식 월드컵 16강.txt",
+          title: "호불호 음식 월드컵",
+          file: "호불호 음식 월드컵.txt",
           count: 16,
-          addedAt: 1797912023,
+          addedAt: 1797912314,
           items: [
             "민트초코", "파인애플 피자", "고수", "오이",
             "가지나물", "번데기", "홍어", "청국장",
@@ -1353,10 +1569,34 @@
           ]
         },
         {
-          title: "밥과 함께 먹는 반찬 월드컵 32강",
-          file: "밥과 함께 먹는 반찬 월드컵 32강.txt",
+          title: "국내 여행지 월드컵",
+          file: "국내 여행지 월드컵.txt",
+          count: 16,
+          addedAt: 1797728310,
+          items: [
+            "제주도", "부산", "강릉", "속초",
+            "경주", "여수", "전주", "통영",
+            "거제도", "남해", "포항", "군산",
+            "춘천", "안동", "담양", "서울"
+          ]
+        },
+        {
+          title: "라면 월드컵",
+          file: "라면 월드컵.txt",
+          count: 16,
+          addedAt: 1797728310,
+          items: [
+            "신라면", "진라면 매운맛", "진라면 순한맛", "안성탕면",
+            "너구리", "짜파게티", "불닭볶음면", "까르보불닭볶음면",
+            "삼양라면", "진짬뽕", "참깨라면", "팔도비빔면",
+            "오징어짬뽕", "육개장 사발면", "열라면", "틈새라면"
+          ]
+        },
+        {
+          title: "밥과 함께 먹는 반찬 월드컵",
+          file: "밥과 함께 먹는 반찬 월드컵.txt",
           count: 32,
-          addedAt: 1797727920,
+          addedAt: 1797728310,
           items: [
             "제육볶음", "간장게장", "양념게장", "스팸",
             "주물럭", "볶음김치", "돈까스", "고등어구이",
@@ -1369,10 +1609,34 @@
           ]
         },
         {
-          title: "역대 축구선수 공격수 월드컵 32강",
-          file: "역대 축구선수 공격수 월드컵 32강.txt",
+          title: "애매한 초능력 월드컵",
+          file: "애매한 초능력 월드컵.txt",
+          count: 16,
+          addedAt: 1797728310,
+          items: [
+            "모기한테 평생 안 물리기",
+            "매운 음식을 먹어도 절대 배탈 안 나기",
+            "신호등이 내 앞에서 항상 3초 안에 초록불로 바뀌기",
+            "하루에 한 끼만 칼로리 0으로 만들기",
+            "잃어버린 물건의 위치가 머릿속에 바로 떠오르기",
+            "하루에 한 번 5초 전으로 시간 되돌리기",
+            "내 주변 1미터만 항상 쾌적한 온도로 유지하기",
+            "스마트폰 배터리가 1퍼센트에서 절대 안 꺼지기",
+            "어떤 요리를 해도 간을 항상 완벽하게 맞추기",
+            "매일 아침 알람 없이 원하는 시각에 개운하게 눈 뜨기",
+            "마트나 식당에서 내가 선 줄이 항상 가장 빨리 줄어들기",
+            "비 오는 날 우산 없이 걸어도 빗방울이 나를 피해가기",
+            "한 번 들은 노래 제목과 가수가 바로 기억나기",
+            "감기와 몸살 같은 잔병에 평생 걸리지 않기",
+            "주머니에 손을 넣으면 하루 한 번 만 원짜리 나오기",
+            "상대방이 거짓말할 때마다 내 귀에만 땡 소리가 들리기"
+          ]
+        },
+        {
+          title: "역대 축구선수 공격수 월드컵",
+          file: "역대 축구선수 공격수 월드컵.txt",
           count: 32,
-          addedAt: 1797727920,
+          addedAt: 1797728310,
           items: [
             "리오넬 메시", "크리스티아누 호날두", "펠레", "호나우두",
             "손흥민", "호나우지뉴", "네이마르", "라민 야말",
@@ -1385,10 +1649,34 @@
           ]
         },
         {
-          title: "최애 디저트 간식 월드컵 32강",
-          file: "최애 디저트 간식 월드컵 32강.txt",
+          title: "최악의 일상상황 월드컵",
+          file: "최악의 일상상황 월드컵.txt",
+          count: 16,
+          addedAt: 1797728310,
+          items: [
+            "출근길 지각 직전인데 버스 바로 앞에서 놓치기",
+            "공중화장실에서 볼일 다 봤는데 휴지가 하나도 없기",
+            "밤새 작업한 문서 저장 안 했는데 컴퓨터 꺼지기",
+            "새하얀 옷 입은 날 점심에 김치찌개 국물 튀기기",
+            "집 현관문 닫고 나서야 지갑이나 휴대폰 두고 온 걸 알기",
+            "중요한 통화 중인데 충전기 없이 배터리 1퍼센트 남기",
+            "푹 자야 하는 밤에 귓가에서 모기 윙윙거리기",
+            "이어폰 한쪽만 소리 안 나와서 하루 종일 한쪽으로 듣기",
+            "비 오는 날 우산 안 챙겼는데 갑자기 폭우 쏟아지기",
+            "오랜만에 휴가 냈는데 첫날부터 심한 몸살 걸리기",
+            "한 시간 넘게 기다려 시킨 배달 음식에서 머리카락 나오기",
+            "실수로 엘리베이터 문 닫힘을 눌러 뛰어오던 사람 앞에서 문 닫기",
+            "비밀번호 세 번 연속 틀려서 계좌나 계정이 잠기기",
+            "잠들기 직전에 불 끄고 누웠는데 화장실 가고 싶어지기",
+            "아침에 일어나 보니 알람이 울리지 않아 한 시간 늦잠 자기",
+            "신나게 장 보고 집에 왔는데 정작 제일 중요한 재료 안 사기"
+          ]
+        },
+        {
+          title: "최애 디저트 간식 월드컵",
+          file: "최애 디저트 간식 월드컵.txt",
           count: 32,
-          addedAt: 1797727920,
+          addedAt: 1797728310,
           items: [
             "두바이쫀득쿠키", "한정선찹쌀떡", "모찌", "고디바찹쌀떡",
             "두바이수건케이크", "두바이와플", "글레이즈드도넛", "망고빙수",
@@ -1401,10 +1689,10 @@
           ]
         },
         {
-          title: "한국 드라마 월드컵 32강",
-          file: "한국 드라마 월드컵 32강.txt",
+          title: "한국 드라마 월드컵",
+          file: "한국 드라마 월드컵.txt",
           count: 32,
-          addedAt: 1797727920,
+          addedAt: 1797728310,
           items: [
             "태양의 후예 (2016)",
             "도깨비 (2016~2017)",
@@ -1441,80 +1729,8 @@
           ]
         },
         {
-          title: "국내 여행지 월드컵 16강",
-          file: "국내 여행지 월드컵 16강.txt",
-          count: 16,
-          addedAt: 1797726600,
-          items: [
-            "제주도", "부산", "강릉", "속초",
-            "경주", "여수", "전주", "통영",
-            "거제도", "남해", "포항", "군산",
-            "춘천", "안동", "담양", "서울"
-          ]
-        },
-        {
-          title: "라면 월드컵 16강",
-          file: "라면 월드컵 16강.txt",
-          count: 16,
-          addedAt: 1797726600,
-          items: [
-            "신라면", "진라면 매운맛", "진라면 순한맛", "안성탕면",
-            "너구리", "짜파게티", "불닭볶음면", "까르보불닭볶음면",
-            "삼양라면", "진짬뽕", "참깨라면", "팔도비빔면",
-            "오징어짬뽕", "육개장 사발면", "열라면", "틈새라면"
-          ]
-        },
-        {
-          title: "애매한 초능력 월드컵 16강",
-          file: "애매한 초능력 월드컵 16강.txt",
-          count: 16,
-          addedAt: 1797726600,
-          items: [
-            "모기한테 평생 안 물리기",
-            "매운 음식을 먹어도 절대 배탈 안 나기",
-            "신호등이 내 앞에서 항상 3초 안에 초록불로 바뀌기",
-            "하루에 한 끼만 칼로리 0으로 만들기",
-            "잃어버린 물건의 위치가 머릿속에 바로 떠오르기",
-            "하루에 한 번 5초 전으로 시간 되돌리기",
-            "내 주변 1미터만 항상 쾌적한 온도로 유지하기",
-            "스마트폰 배터리가 1퍼센트에서 절대 안 꺼지기",
-            "어떤 요리를 해도 간을 항상 완벽하게 맞추기",
-            "매일 아침 알람 없이 원하는 시각에 개운하게 눈 뜨기",
-            "마트나 식당에서 내가 선 줄이 항상 가장 빨리 줄어들기",
-            "비 오는 날 우산 없이 걸어도 빗방울이 나를 피해가기",
-            "한 번 들은 노래 제목과 가수가 바로 기억나기",
-            "감기와 몸살 같은 잔병에 평생 걸리지 않기",
-            "주머니에 손을 넣으면 하루 한 번 만 원짜리 나오기",
-            "상대방이 거짓말할 때마다 내 귀에만 땡 소리가 들리기"
-          ]
-        },
-        {
-          title: "최악의 일상상황 월드컵 16강",
-          file: "최악의 일상상황 월드컵 16강.txt",
-          count: 16,
-          addedAt: 1797726600,
-          items: [
-            "출근길 지각 직전인데 버스 바로 앞에서 놓치기",
-            "공중화장실에서 볼일 다 봤는데 휴지가 하나도 없기",
-            "밤새 작업한 문서 저장 안 했는데 컴퓨터 꺼지기",
-            "새하얀 옷 입은 날 점심에 김치찌개 국물 튀기기",
-            "집 현관문 닫고 나서야 지갑이나 휴대폰 두고 온 걸 알기",
-            "중요한 통화 중인데 충전기 없이 배터리 1퍼센트 남기",
-            "푹 자야 하는 밤에 귓가에서 모기 윙윙거리기",
-            "이어폰 한쪽만 소리 안 나와서 하루 종일 한쪽으로 듣기",
-            "비 오는 날 우산 안 챙겼는데 갑자기 폭우 쏟아지기",
-            "오랜만에 휴가 냈는데 첫날부터 심한 몸살 걸리기",
-            "한 시간 넘게 기다려 시킨 배달 음식에서 머리카락 나오기",
-            "실수로 엘리베이터 문 닫힘을 눌러 뛰어오던 사람 앞에서 문 닫기",
-            "비밀번호 세 번 연속 틀려서 계좌나 계정이 잠기기",
-            "잠들기 직전에 불 끄고 누웠는데 화장실 가고 싶어지기",
-            "아침에 일어나 보니 알람이 울리지 않아 한 시간 늦잠 자기",
-            "신나게 장 보고 집에 왔는데 정작 제일 중요한 재료 안 사기"
-          ]
-        },
-        {
-          title: "야식 월드컵 8강",
-          file: "야식 월드컵 8강.txt",
+          title: "야식 월드컵",
+          file: "야식 월드컵.txt",
           count: 8,
           addedAt: 1797561338,
           items: ["치킨", "피자", "떡볶이", "족발", "보쌈", "라면", "곱창", "햄버거"]
@@ -1558,6 +1774,12 @@
       const readyMeta = document.getElementById("readyMeta");
       const startGameBtn = document.getElementById("startGameBtn");
       const errorBox = document.getElementById("errorBox");
+
+      const roundSelectScreen = document.getElementById("roundSelectScreen");
+      const roundSelectHeading = document.getElementById("roundSelectHeading");
+      const roundSelectDesc = document.getElementById("roundSelectDesc");
+      const roundOptions = document.getElementById("roundOptions");
+      const roundBackBtn = document.getElementById("roundBackBtn");
 
       const matchScreen = document.getElementById("matchScreen");
       const focusReset = document.getElementById("focusReset");
@@ -1905,14 +2127,14 @@
           }
         }
 
-        const isCountValid = ALLOWED_COUNTS.has(cleaned.length);
+        const isCountValid = cleaned.length >= MIN_CANDIDATE_COUNT;
 
         if (!isCountValid || duplicates.length > 0) {
           const messages = [];
 
           if (!isCountValid) {
             messages.push(
-              `명단의 숫자가 맞지 않습니다. (현재 ${cleaned.length}개 — 2, 4, 8, 16, 32, 64, 128개 중 하나여야 합니다.)`
+              `후보가 부족합니다. (현재 ${cleaned.length}개 — 최소 ${MIN_CANDIDATE_COUNT}개 이상이어야 합니다.)`
             );
           }
 
@@ -1951,6 +2173,19 @@
         return copy;
       }
 
+      function getAvailableRoundSizes(totalCount) {
+        if (totalCount < MIN_CANDIDATE_COUNT) return [];
+        if (totalCount < 8) {
+          return SMALL_ROUND_SIZES.filter((size) => size <= totalCount);
+        }
+        return STANDARD_ROUND_SIZES.filter((size) => size <= totalCount);
+      }
+
+      function formatRoundSizeLabel(size) {
+        if (size === 2) return "2강 (결승)";
+        return `${size}강`;
+      }
+
       function getRoundName(participantCount) {
         if (participantCount === 2) return "결승";
         if (participantCount === 4) return "준결승";
@@ -1987,6 +2222,7 @@
 
       function showScreen(screenEl) {
         setupScreen.classList.add("hidden");
+        roundSelectScreen.classList.add("hidden");
         matchScreen.classList.add("hidden");
         resultScreen.classList.add("hidden");
         if (appsScreen) appsScreen.classList.add("hidden");
@@ -2047,7 +2283,9 @@
       function openAppsScreen({ updateHash = true, moveFocus = true } = {}) {
         if (!appsScreen || !solgaeAppsContainer) return;
         if (appsScreen.classList.contains("hidden")) {
-          if (!matchScreen.classList.contains("hidden")) {
+          if (!roundSelectScreen.classList.contains("hidden")) {
+            appsReturnScreen = roundSelectScreen;
+          } else if (!matchScreen.classList.contains("hidden")) {
             appsReturnScreen = matchScreen;
           } else if (!resultScreen.classList.contains("hidden")) {
             appsReturnScreen = resultScreen;
@@ -2164,10 +2402,10 @@
       function formatPresetButtonLabel(game) {
         const title = String(game.title || "").trim();
         const count = Number(game.count);
-        if (!count || /\d+\s*강|결승|준결승/.test(title)) {
+        if (!count) {
           return title;
         }
-        return `${title} (${count}강)`;
+        return `${title} (후보 ${count}개)`;
       }
 
       function renderPresetGameList() {
@@ -2281,7 +2519,7 @@
           loadedFileName = game.title;
           loadedSource = "preset";
           lastPresetFile = game.file;
-          startTournament();
+          openRoundSelectScreen();
         } catch (_) {
           showError(`${game.title} 게임을 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.`);
         } finally {
@@ -2378,8 +2616,8 @@
           return;
         }
 
-        if (manualItems.length >= 128) {
-          const msg = "최대 128개까지만 입력할 수 있습니다. 현재 128번까지 입력됨.";
+        if (manualItems.length >= MAX_MANUAL_CANDIDATES) {
+          const msg = `최대 ${MAX_MANUAL_CANDIDATES}개까지만 입력할 수 있습니다. 현재 ${MAX_MANUAL_CANDIDATES}번까지 입력됨.`;
           setManualStatus(msg, true);
           manualInput.value = "";
           announce(msg);
@@ -2421,17 +2659,17 @@
       }
 
       function startManualTournament() {
-        if (!ALLOWED_COUNTS.has(manualItems.length)) {
-          const msg = `후보의 수가 맞지 않습니다. 현재 ${manualItems.length}개 입력됨. 2, 4, 8, 16, 32, 64, 128개 중 하나로 맞춰 주세요.`;
+        if (manualItems.length < MIN_CANDIDATE_COUNT) {
+          const msg = `후보가 부족합니다. 현재 ${manualItems.length}개 입력됨. 최소 ${MIN_CANDIDATE_COUNT}개 이상 입력해 주세요.`;
           setManualStatus(msg, true);
           announce(msg);
           return;
         }
 
         loadedItems = manualItems.slice();
-        loadedFileName = "직접 입력";
+        loadedFileName = "직접 입력 월드컵";
         loadedSource = "manual";
-        startTournament();
+        openRoundSelectScreen();
       }
 
       // ---------------------------------------------------------
@@ -2456,20 +2694,21 @@
           }
 
           loadedItems = result.items;
-          loadedFileName = file.name;
+          loadedFileName = file.name.replace(/\.txt$/i, "").trim() || file.name;
           loadedSource = "file";
 
           setGameMode("file");
           errorBox.classList.add("hidden");
           errorBox.textContent = "";
 
-          const startRound = getRoundName(loadedItems.length);
-          readySummary.textContent = `파일 첨부 완료: 총 ${loadedItems.length}개 항목 (${startRound}부터 시작)`;
-          readyMeta.textContent = `파일명: ${loadedFileName} — 시작 버튼을 누르면 순서를 무작위로 섞어 게임을 시작합니다.`;
+          const availableSizes = getAvailableRoundSizes(loadedItems.length);
+          const sizeText = availableSizes.map(formatRoundSizeLabel).join(", ");
+          readySummary.textContent = `파일 첨부 완료: 총 ${loadedItems.length}개 후보 (${sizeText} 선택 가능)`;
+          readyMeta.textContent = `파일명: ${file.name} — 아래 버튼을 눌러 진행할 게임 규모를 선택하세요.`;
           readyBox.classList.remove("hidden");
 
           startGameBtn.focus();
-          announce(`파일 첨부 완료. 총 ${loadedItems.length}개 항목이 준비되었습니다. ${startRound}부터 시작합니다.`);
+          announce(`파일 첨부 완료. 총 ${loadedItems.length}개 후보가 준비되었습니다. ${sizeText} 중 선택할 수 있습니다.`);
         } catch (_) {
           fileInput.value = "";
           loadedItems = [];
@@ -2481,17 +2720,52 @@
       }
 
       // ---------------------------------------------------------
-      // 게임 진행
+      // 게임 규모 선택 및 진행
       // ---------------------------------------------------------
-      function startTournament() {
-        if (!ALLOWED_COUNTS.has(loadedItems.length)) {
-          showError("명단의 숫자가 맞지 않습니다.");
+      function openRoundSelectScreen() {
+        const availableSizes = getAvailableRoundSizes(loadedItems.length);
+        if (!availableSizes.length) {
+          showError(`후보가 부족합니다. 최소 ${MIN_CANDIDATE_COUNT}개 이상이어야 합니다.`);
+          return;
+        }
+
+        setGuideOpen(false, false);
+        isPlaying = false;
+        clearFocusTimer();
+        soundEngine.stopAll();
+
+        const titleText = loadedFileName || "월드컵";
+        roundSelectHeading.textContent = `${titleText} 규모 선택`;
+        roundSelectDesc.textContent =
+          `총 ${loadedItems.length}개의 후보 중 선택한 규모만큼 무작위로 출전합니다. 진행할 규모를 선택해 주세요.`;
+
+        roundOptions.textContent = "";
+        availableSizes.forEach((size) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "round-option-btn";
+          btn.dataset.size = String(size);
+          btn.textContent = formatRoundSizeLabel(size);
+          btn.addEventListener("click", () => startTournament(size));
+          roundOptions.appendChild(btn);
+        });
+
+        showScreen(roundSelectScreen);
+        window.scrollTo({ top: 0 });
+        roundSelectHeading.focus();
+      }
+
+      function startTournament(selectedSize) {
+        const availableSizes = getAvailableRoundSizes(loadedItems.length);
+        const targetSize = Number(selectedSize);
+        if (!availableSizes.includes(targetSize)) {
+          showError("선택한 게임 규모로 진행할 수 없습니다.");
           return;
         }
 
         setGuideOpen(false, false);
         soundEngine.ensureContext();
-        currentRoundItems = shuffleArray(loadedItems);
+        currentRoundItems = shuffleArray(loadedItems).slice(0, targetSize);
         nextRoundWinners = [];
         currentMatchIndex = 0;
         isPlaying = true;
@@ -2709,7 +2983,14 @@
         }
       });
 
-      startGameBtn.addEventListener("click", startTournament);
+      startGameBtn.addEventListener("click", () => {
+        soundEngine.ensureContext();
+        openRoundSelectScreen();
+      });
+
+      roundBackBtn.addEventListener("click", () => {
+        returnToSetupBySource(loadedSource);
+      });
 
       choiceBtnA.addEventListener("click", () => selectWinner(0));
       choiceBtnB.addEventListener("click", () => selectWinner(1));
@@ -2719,19 +3000,26 @@
       });
 
       replayBtn.addEventListener("click", () => {
-        startTournament();
+        openRoundSelectScreen();
       });
 
       newFileBtn.addEventListener("click", () => {
         returnToSetupBySource(loadedSource);
       });
 
-      // Esc 키로 다른 프로그램들 소개페이지 닫기 및 숫자 키 1, 2 빠른 선택 지원
+      // Esc 키로 소개페이지/규모 선택 닫기 및 숫자 키 1, 2 빠른 선택 지원
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && appsScreen && !appsScreen.classList.contains("hidden")) {
-          event.preventDefault();
-          closeAppsScreen({ updateHash: true });
-          return;
+        if (event.key === "Escape") {
+          if (appsScreen && !appsScreen.classList.contains("hidden")) {
+            event.preventDefault();
+            closeAppsScreen({ updateHash: true });
+            return;
+          }
+          if (!roundSelectScreen.classList.contains("hidden")) {
+            event.preventDefault();
+            returnToSetupBySource(loadedSource);
+            return;
+          }
         }
         if (!isPlaying) return;
         if (event.repeat) return;
