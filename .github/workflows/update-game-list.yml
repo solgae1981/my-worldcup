@@ -46,18 +46,33 @@ jobs:
                   except UnicodeDecodeError:
                       return raw.decode("utf-8", errors="replace")
 
-          def get_added_timestamp(path: pathlib.Path) -> int:
-              for cmd in (
-                  ["git", "log", "--diff-filter=A", "--follow", "-1", "--format=%ct", "--", str(path)],
-                  ["git", "log", "--reverse", "--format=%ct", "--", str(path)],
-                  ["git", "log", "-1", "--format=%ct", "--", str(path)],
-              ):
-                  try:
-                      out = subprocess.check_output(cmd, text=True).strip()
-                      if out:
-                          return int(out.splitlines()[0].strip())
-                  except Exception:
-                      pass
+          def get_content_updated_timestamp(path: pathlib.Path) -> int:
+              # 신규 추가(A) 또는 후보 내용 변경(M / 내용 변경 동반 이름 변경)이 발생한 최신 커밋 시각을 반환합니다.
+              # 단순 파일명 변경(R100, blob SHA 동일)은 건너뜁니다.
+              try:
+                  out = subprocess.check_output(
+                      ["git", "log", "--follow", "--raw", "--no-abbrev", "--format=COMMIT %ct", "--", str(path)],
+                      text=True,
+                  )
+                  current_ts = 0
+                  for line in out.splitlines():
+                      if line.startswith("COMMIT "):
+                          current_ts = int(line.split()[1])
+                      elif line.startswith(":"):
+                          parts = line[1:].split()
+                          if len(parts) >= 4 and parts[2] != parts[3]:
+                              return current_ts
+              except Exception:
+                  pass
+              try:
+                  out = subprocess.check_output(
+                      ["git", "log", "-1", "--format=%ct", "--", str(path)],
+                      text=True,
+                  ).strip()
+                  if out:
+                      return int(out.splitlines()[0].strip())
+              except Exception:
+                  pass
               return 0
 
           entries = []
@@ -74,7 +89,7 @@ jobs:
                   "title": txt_file.stem,
                   "file": txt_file.name,
                   "count": len(items),
-                  "addedAt": get_added_timestamp(txt_file),
+                  "addedAt": get_content_updated_timestamp(txt_file),
               })
 
           entries.sort(key=lambda item: (-item["addedAt"], item["title"]))
