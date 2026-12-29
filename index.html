@@ -945,6 +945,7 @@
           <li>직접 입력하기: 후보를 직접 2개 이상 입력한 뒤, 후보 수에 맞는 규모를 선택해 나만의 월드컵을 진행할 수 있습니다.</li>
           <li>텍스트 첨부하기: 한 줄에 후보 하나씩 적은 텍스트 파일(.txt)을 첨부하면 후보 수에 맞는 규모를 선택해 무작위 대진으로 시작할 수 있습니다.</li>
           <li>경기 조작: 화면 버튼 클릭, Tab과 Enter, 또는 숫자 키나 키패드의 1번, 2번 키로 빠르게 선택할 수 있습니다.</li>
+          <li>재시작 우선 배정: 경기 후 재시작할 때 이전 경기에서 참가하지 못한 후보가 남아 있으면 미참가 후보를 우선 배정해 새 대진을 구성합니다. (첫 화면으로 돌아가면 초기화)</li>
         </ul>
       </div>
 
@@ -961,6 +962,8 @@
       <!-- 1. 첫 화면 -->
       <div id="setupScreen" class="panel">
         <p id="updateNotice" class="update-notice">업데이트 공지사항(26. 12. 29.)
+신규 게임 '포켓몬스터 1세대(관동지방 오리지널) 월드컵'(151종) 추가 완료.
+경기 종료 후 재시작 시 미참가 후보 우선 배정 기능 추가. (첫 화면 복귀 시 초기화)
 게임 선택 시 출전 후보 숫자를 선택할 수 있도록 변경함. (무작위 대진)
 국내 여행지 월드컵(100곳 세분화) 및 역대 인기 애니메이션 월드컵(142편) 후보 확장 완료.
 후보 구성이 바뀐 게임도 신규 게임처럼 목록 상단에 표시되도록 반영함.</p>
@@ -1068,7 +1071,7 @@
         <div id="roundOptions" class="round-options" role="group" aria-label="게임 규모 선택"></div>
 
         <div class="round-select-footer">
-          <span>안내: 선택한 규모만큼 전체 후보에서 무작위로 뽑아 대진표를 구성합니다.</span>
+          <span id="roundSelectFooterHint">안내: 선택한 규모만큼 전체 후보에서 무작위로 뽑아 대진표를 구성합니다.</span>
           <button id="roundBackBtn" type="button" class="btn-ghost">처음 화면으로 돌아가기</button>
         </div>
       </div>
@@ -1115,7 +1118,7 @@
 
         <div class="result-actions">
           <button id="replayBtn" type="button" class="btn-primary">
-            같은 주제로 게임 다시 하기
+            같은 주제로 재시작하기
           </button>
           <button id="newFileBtn" type="button" class="btn-secondary">
             첫 화면으로 돌아가기
@@ -1144,6 +1147,165 @@
 
       // 로컬 file:// 직접 실행 시 외부 fetch 제한 대비 기본 폴백 게임 (최신 추가·개편순)
       const FALLBACK_PRESET_GAMES = [
+        {
+          title: "포켓몬스터 1세대(관동지방 오리지널) 월드컵",
+          file: "포켓몬스터 1세대(관동지방 오리지널) 월드컵.txt",
+          count: 151,
+          addedAt: 1798519535,
+          items: [
+            "이상해씨",
+            "이상해풀",
+            "이상해꽃",
+            "파이리",
+            "리자드",
+            "리자몽",
+            "꼬부기",
+            "어니부기",
+            "거북왕",
+            "캐터피",
+            "단데기",
+            "버터플",
+            "뿔충이",
+            "딱충이",
+            "독침붕",
+            "구구",
+            "피죤",
+            "피죤투",
+            "꼬렛",
+            "레트라",
+            "깨비참",
+            "깨비드릴조",
+            "아보",
+            "아보크",
+            "피카츄",
+            "라이츄",
+            "모래두지",
+            "고지",
+            "니드런♀",
+            "니드리나",
+            "니드퀸",
+            "니드런♂",
+            "니드리노",
+            "니드킹",
+            "삐삐",
+            "픽시",
+            "식스테일",
+            "나인테일",
+            "푸린",
+            "푸크린",
+            "주뱃",
+            "골뱃",
+            "뚜벅쵸",
+            "냄새꼬",
+            "라플레시아",
+            "파라스",
+            "파라섹트",
+            "콘팡",
+            "도나리",
+            "디그다",
+            "닥트리오",
+            "나옹",
+            "페르시온",
+            "고라파덕",
+            "골덕",
+            "망키",
+            "성원숭",
+            "가디",
+            "윈디",
+            "발챙이",
+            "수륙챙이",
+            "강챙이",
+            "캐이시",
+            "윤겔라",
+            "후딘",
+            "알통몬",
+            "근육몬",
+            "괴력몬",
+            "모다피",
+            "우츠동",
+            "우츠보트",
+            "왕눈해",
+            "독파리",
+            "꼬마돌",
+            "데구리",
+            "딱구리",
+            "포니타",
+            "날쌩마",
+            "야돈",
+            "야도란",
+            "코일",
+            "레어코일",
+            "파오리",
+            "두두",
+            "두트리오",
+            "쥬쥬",
+            "쥬레곤",
+            "질퍽이",
+            "질뻐기",
+            "셀러",
+            "파르셀",
+            "고오스",
+            "고우스트",
+            "팬텀",
+            "롱스톤",
+            "슬리프",
+            "슬리퍼",
+            "크랩",
+            "킹크랩",
+            "찌리리공",
+            "붐볼",
+            "아라리",
+            "나시",
+            "탕구리",
+            "텅구리",
+            "시라소몬",
+            "홍수몬",
+            "내루미",
+            "또가스",
+            "또도가스",
+            "뿔카노",
+            "코뿌리",
+            "럭키",
+            "덩쿠리",
+            "캥카",
+            "쏘드라",
+            "시드라",
+            "콘치",
+            "왕콘치",
+            "별가사리",
+            "아쿠스타",
+            "마임맨",
+            "스라크",
+            "루주라",
+            "에레브",
+            "마그마",
+            "쁘사이저",
+            "켄타로스",
+            "잉어킹",
+            "갸라도스",
+            "라프라스",
+            "메타몽",
+            "이브이",
+            "샤미드",
+            "쥬피썬더",
+            "부스터",
+            "폴리곤",
+            "암나이트",
+            "암스타",
+            "투구",
+            "투구푸스",
+            "프테라",
+            "잠만보",
+            "프리져",
+            "썬더",
+            "파이어",
+            "미뇽",
+            "신뇽",
+            "망나뇽",
+            "뮤츠",
+            "뮤"
+          ]
+        },
         {
           title: "국내 여행지 월드컵",
           file: "국내 여행지 월드컵.txt",
@@ -1881,6 +2043,7 @@
       const roundSelectHeading = document.getElementById("roundSelectHeading");
       const roundSelectDesc = document.getElementById("roundSelectDesc");
       const roundOptions = document.getElementById("roundOptions");
+      const roundSelectFooterHint = document.getElementById("roundSelectFooterHint");
       const roundBackBtn = document.getElementById("roundBackBtn");
 
       const matchScreen = document.getElementById("matchScreen");
@@ -1919,6 +2082,8 @@
       let nextRoundWinners = [];
       let currentMatchIndex = 0;
       let isPlaying = false;
+      let sessionPlayedItems = new Set();
+      let prioritizeUnplayedOnStart = false;
       let announceTimer = null;
       let focusTimer = null;
 
@@ -2621,7 +2786,8 @@
           loadedFileName = game.title;
           loadedSource = "preset";
           lastPresetFile = game.file;
-          openRoundSelectScreen();
+          resetSessionCandidateHistory();
+          openRoundSelectScreen(false);
         } catch (_) {
           showError(`${game.title} 게임을 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.`);
         } finally {
@@ -2771,7 +2937,8 @@
         loadedItems = manualItems.slice();
         loadedFileName = "직접 입력 월드컵";
         loadedSource = "manual";
-        openRoundSelectScreen();
+        resetSessionCandidateHistory();
+        openRoundSelectScreen(false);
       }
 
       // ---------------------------------------------------------
@@ -2790,6 +2957,7 @@
             loadedItems = [];
             loadedFileName = "";
             loadedSource = "";
+            resetSessionCandidateHistory();
             setGameMode("file");
             showError(result.error);
             return;
@@ -2798,6 +2966,7 @@
           loadedItems = result.items;
           loadedFileName = file.name.replace(/\.txt$/i, "").trim() || file.name;
           loadedSource = "file";
+          resetSessionCandidateHistory();
 
           setGameMode("file");
           errorBox.classList.add("hidden");
@@ -2816,6 +2985,7 @@
           loadedItems = [];
           loadedFileName = "";
           loadedSource = "";
+          resetSessionCandidateHistory();
           setGameMode("file");
           showError("텍스트 파일을 읽는 중 오류가 발생했습니다. 파일 형식을 확인한 뒤 다시 첨부해주세요.");
         }
@@ -2824,7 +2994,16 @@
       // ---------------------------------------------------------
       // 게임 규모 선택 및 진행
       // ---------------------------------------------------------
-      function openRoundSelectScreen() {
+      function resetSessionCandidateHistory() {
+        sessionPlayedItems.clear();
+        prioritizeUnplayedOnStart = false;
+      }
+
+      function getUnplayedCandidates() {
+        return loadedItems.filter((item) => !sessionPlayedItems.has(item));
+      }
+
+      function openRoundSelectScreen(isReplay = false) {
         const availableSizes = getAvailableRoundSizes(loadedItems.length);
         if (!availableSizes.length) {
           showError(`후보가 부족합니다. 최소 ${MIN_CANDIDATE_COUNT}개 이상이어야 합니다.`);
@@ -2836,10 +3015,26 @@
         clearFocusTimer();
         soundEngine.stopAll();
 
+        const unplayedCandidates = getUnplayedCandidates();
+        prioritizeUnplayedOnStart = Boolean(isReplay) && unplayedCandidates.length > 0;
+
         const titleText = loadedFileName || "월드컵";
         roundSelectHeading.textContent = `${titleText} 규모 선택`;
-        roundSelectDesc.textContent =
-          `총 ${loadedItems.length}개의 후보 중 선택한 규모만큼 무작위로 출전합니다. 진행할 규모를 선택해 주세요.`;
+        if (prioritizeUnplayedOnStart) {
+          roundSelectDesc.textContent =
+            `총 ${loadedItems.length}개의 후보 중 아직 참가하지 않은 ${unplayedCandidates.length}개가 우선 배정됩니다. 진행할 규모를 선택해 주세요.`;
+          if (roundSelectFooterHint) {
+            roundSelectFooterHint.textContent =
+              "안내: 이전 경기에서 참가하지 않은 후보를 우선 배정하고, 부족한 자리만 기존 후보에서 무작위로 채워 대진표를 구성합니다.";
+          }
+        } else {
+          roundSelectDesc.textContent =
+            `총 ${loadedItems.length}개의 후보 중 선택한 규모만큼 무작위로 출전합니다. 진행할 규모를 선택해 주세요.`;
+          if (roundSelectFooterHint) {
+            roundSelectFooterHint.textContent =
+              "안내: 선택한 규모만큼 전체 후보에서 무작위로 뽑아 대진표를 구성합니다.";
+          }
+        }
 
         roundOptions.textContent = "";
         availableSizes.forEach((size) => {
@@ -2867,7 +3062,27 @@
 
         setGuideOpen(false, false);
         soundEngine.ensureContext();
-        currentRoundItems = shuffleArray(loadedItems).slice(0, targetSize);
+
+        const unplayedCandidates = getUnplayedCandidates();
+        let selectedCandidates = [];
+
+        if (prioritizeUnplayedOnStart && unplayedCandidates.length > 0) {
+          if (unplayedCandidates.length >= targetSize) {
+            selectedCandidates = shuffleArray(unplayedCandidates).slice(0, targetSize);
+          } else {
+            const playedPool = loadedItems.filter((item) => sessionPlayedItems.has(item));
+            const fillCount = targetSize - unplayedCandidates.length;
+            const fillCandidates = shuffleArray(playedPool).slice(0, fillCount);
+            selectedCandidates = shuffleArray(unplayedCandidates.concat(fillCandidates));
+          }
+          selectedCandidates.forEach((item) => sessionPlayedItems.add(item));
+        } else {
+          selectedCandidates = shuffleArray(loadedItems).slice(0, targetSize);
+          sessionPlayedItems = new Set(selectedCandidates);
+        }
+
+        prioritizeUnplayedOnStart = false;
+        currentRoundItems = selectedCandidates;
         nextRoundWinners = [];
         currentMatchIndex = 0;
         isPlaying = true;
@@ -2964,6 +3179,10 @@
       function finishTournament(finalWinner) {
         isPlaying = false;
         clearFocusTimer();
+        const remainingUnplayedCount = getUnplayedCandidates().length;
+        replayBtn.textContent = remainingUnplayedCount > 0
+          ? "새로운 후보 우선으로 재시작하기"
+          : "같은 주제로 재시작하기";
         showScreen(resultScreen);
 
         resultMessage.textContent = `축하합니다! 이번 우승자는 ${finalWinner}입니다!`;
@@ -2978,6 +3197,7 @@
         loadedItems = [];
         loadedFileName = "";
         loadedSource = "";
+        resetSessionCandidateHistory();
         clearAlerts();
         showScreen(setupScreen);
 
@@ -3087,7 +3307,8 @@
 
       startGameBtn.addEventListener("click", () => {
         soundEngine.ensureContext();
-        openRoundSelectScreen();
+        resetSessionCandidateHistory();
+        openRoundSelectScreen(false);
       });
 
       roundBackBtn.addEventListener("click", () => {
@@ -3102,7 +3323,7 @@
       });
 
       replayBtn.addEventListener("click", () => {
-        openRoundSelectScreen();
+        openRoundSelectScreen(true);
       });
 
       newFileBtn.addEventListener("click", () => {
